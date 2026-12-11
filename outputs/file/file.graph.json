@@ -1,0 +1,1260 @@
+{
+  "theorem": "OAI.ErdosDistinctDistances (весь файл)",
+  "goals": [
+    "coe_distances",
+    "zero_not_mem_distances",
+    "distances_mono",
+    "failure_gives_regime",
+    "regime_precludes_bound",
+    "eval_physicalSeparator",
+    "degree_isolationPolynomials",
+    "isolation_zero_iff",
+    "elementary_card_bound",
+    "equalLengthPairs_lower_bound_real"
+  ],
+  "source": "lean2graph: project-683cb2be9fa7ff9d",
+  "chains": [
+    {
+      "id": "setup",
+      "titles": {
+        "kid": "Сначала разберёмся, с чем работаем",
+        "plain": "Постановка и конструкция",
+        "formal": "Конструкция"
+      }
+    },
+    {
+      "id": "chunk:coe_distances",
+      "titles": {
+        "kid": "Простые свойства длин",
+        "plain": "Основные свойства множества расстояний",
+        "formal": "Свойства distances"
+      }
+    },
+    {
+      "id": "chunk:failure_gives_regime",
+      "titles": {
+        "kid": "Что будет, если точек очень много",
+        "plain": "Асимптотика: когда оценка D(P) ≥ c·|P|^{2/d} не выполняется",
+        "formal": "Асимптотический режим"
+      }
+    },
+    {
+      "id": "chunk:eval_physicalSeparator",
+      "titles": {
+        "kid": "Формулы-разделители: сколько может быть точек",
+        "plain": "Многочлены-разделители и оценка числа точек",
+        "formal": "Многочлены-разделители"
+      }
+    },
+    {
+      "id": "chunk:equalLengthPairs_lower_bound_real",
+      "titles": {
+        "kid": "Отрезки одинаковой длины",
+        "plain": "Пары отрезков одинаковой длины",
+        "formal": "Пары равной длины"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Point",
+      "lean": "OAI.ErdosDistinctDistances.Point",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [],
+      "texts": {
+        "kid": "точки — это места в пространстве, у каждой d координат",
+        "plain": "Point d — точки d-мерного евклидова пространства",
+        "formal": "Point d — точка евклидова пространства ℝ^d"
+      },
+      "domains": {
+        "геометрия и расстояния": 1
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "distances",
+      "lean": "OAI.ErdosDistinctDistances.distances",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "D(P) — сколько разных длин отрезков встречается между точками",
+        "plain": "D(P) — число различных расстояний между различными точками P",
+        "formal": "D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q}"
+      },
+      "domains": {
+        "геометрия и расстояния": 5,
+        "комбинаторика и подсчёт": 4
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "mem_distances",
+      "lean": "OAI.ErdosDistinctDistances.mem_distances",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "setup",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждая длина из списка — это расстояние между какими-то двумя нашими точками",
+        "plain": "r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P",
+        "formal": "r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r"
+      },
+      "domains": {
+        "геометрия и расстояния": 5,
+        "комбинаторика и подсчёт": 5
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "distance_pos",
+      "lean": "OAI.ErdosDistinctDistances.distance_pos",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:coe_distances",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "все эти длины больше нуля",
+        "plain": "каждое расстояние r из distances(P) положительно",
+        "formal": "r ∈ distances P ⇒ r > 0"
+      },
+      "domains": {
+        "геометрия и расстояния": 9,
+        "комбинаторика и подсчёт": 3
+      },
+      "member_of": [
+        "chunk:coe_distances",
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "distances_nonempty",
+      "lean": "OAI.ErdosDistinctDistances.distances_nonempty",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "chunk:failure_gives_regime",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если точек хотя бы две, то хотя бы одна длина есть",
+        "plain": "если в P хотя бы две точки, то distances(P) непусто",
+        "formal": "2 ≤ |P| → (distances P).Nonempty"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 6,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:failure_gives_regime"
+      ]
+    },
+    {
+      "id": "one_le_card_distances",
+      "lean": "OAI.ErdosDistinctDistances.one_le_card_distances",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:failure_gives_regime",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "distances_nonempty",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "D(P) хотя бы 1",
+        "plain": "если в P хотя бы две точки, то D(P) ≥ 1",
+        "formal": "2 ≤ |P| → 1 ≤ D(P)"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 3
+      },
+      "member_of": [
+        "chunk:failure_gives_regime"
+      ]
+    },
+    {
+      "id": "complexPoint",
+      "lean": "OAI.ErdosDistinctDistances.complexPoint",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "координаты точки можно подставлять в наши формулы",
+        "plain": "complexPoint q — координаты точки q как комплексные числа: так q можно подставлять в многочлены над ℂ",
+        "formal": "complexPoint q : Fin d → ℂ — координаты q, вложенные в ℂ^d"
+      },
+      "domains": {
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "для точки p есть формула, которая считает квадрат расстояния до p",
+        "plain": "для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p",
+        "formal": "f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d]"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 3,
+        "многочлены": 8,
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "eval_squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.eval_squaredDistancePolynomial",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если подставить в формулу точку q, получится квадрат расстояния от p до q",
+        "plain": "f_p(q) = dist(p, q)²",
+        "formal": "eval (complexPoint q) f_p = dist(p, q)²"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 7,
+        "геометрия и расстояния": 13,
+        "многочлены": 11
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "degree_squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "формула для квадрата расстояния простая: в ней только квадраты",
+        "plain": "степень f_p не больше 2",
+        "formal": "totalDegree f_p ≤ 2"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 4,
+        "многочлены": 13,
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.separatorFactor",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё",
+        "plain": "множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p",
+        "formal": "G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r"
+      },
+      "domains": {
+        "многочлены": 6
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.physicalSeparator",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p",
+        "plain": "разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P)",
+        "formal": "F_p = ∏_{r ∈ distances P} G_{p,r}"
+      },
+      "domains": {
+        "многочлены": 3,
+        "комбинаторика и подсчёт": 2
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "degree_separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждый множитель тоже не сложнее квадрата",
+        "plain": "степень каждого множителя G_{p,r} не больше 2",
+        "formal": "totalDegree G_{p,r} ≤ 2"
+      },
+      "domains": {
+        "многочлены": 14
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "degree_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "сложность разделителя зависит только от числа разных длин, а не от числа точек",
+        "plain": "степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2",
+        "formal": "totalDegree F_p ≤ 2·D(P)"
+      },
+      "domains": {
+        "многочлены": 5,
+        "комбинаторика и подсчёт": 6
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_self",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "distance_pos",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в своей точке p разделитель равен 1",
+        "plain": "F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0)",
+        "formal": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0)"
+      },
+      "domains": {
+        "геометрия и расстояния": 10,
+        "комбинаторика и подсчёт": 6,
+        "многочлены": 14
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_ne",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в любой другой точке разделитель равен 0",
+        "plain": "F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль",
+        "formal": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 6,
+        "многочлены": 14,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "isolationPolynomials",
+      "lean": "OAI.ErdosDistinctDistances.isolationPolynomials",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "из разделителей собирается набор формул",
+        "plain": "isolationPolynomials(P) — конечный набор многочленов, построенный из разделителей F_p",
+        "formal": "isolationPolynomials P : Finset ℂ[X_1, …, X_d], построенный из F_p"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 7,
+        "многочлены": 12
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "linearIndependent_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_ne",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_self",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "ни один разделитель нельзя собрать из других",
+        "plain": "семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю",
+        "formal": "семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная)"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 6,
+        "линейная алгебра": 3,
+        "многочлены": 8
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "finrank_restrictDegree",
+      "lean": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "property",
+      "deps": [],
+      "texts": {
+        "kid": "формул от d букв, где каждая буква стоит в степени не выше L, ровно (L + 1)^d «независимых направлений»",
+        "plain": "многочлены от d переменных со степенью не больше L по каждой переменной образуют пространство размерности (L + 1)^d",
+        "formal": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1)^d"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 16,
+        "многочлены": 12,
+        "линейная алгебра": 8
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "lengthFiber",
+      "lean": "OAI.ErdosDistinctDistances.lengthFiber",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "соберём в группу все отрезки длины r",
+        "plain": "lengthFiber(S, r) — отрезки из S длины r",
+        "formal": "lengthFiber S r = {(p, q) ∈ S | ‖p − q‖ = r}"
+      },
+      "domains": {
+        "геометрия и расстояния": 5,
+        "комбинаторика и подсчёт": 3
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    },
+    {
+      "id": "equalLengthPairs",
+      "lean": "OAI.ErdosDistinctDistances.equalLengthPairs",
+      "kind": "definition",
+      "role": "main",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "посмотрим на пары отрезков одинаковой длины",
+        "plain": "equalLengthPairs(S) — упорядоченные пары отрезков из S одинаковой длины",
+        "formal": "equalLengthPairs S ⊆ S × S — пары с равными длинами"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 4,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    },
+    {
+      "id": "sum_lengthFiber_card",
+      "lean": "OAI.ErdosDistinctDistances.sum_lengthFiber_card",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "lengthFiber",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если разложить отрезки по длинам, в сумме получатся все отрезки",
+        "plain": "для S ⊆ P × P без диагонали: Σ_{r ∈ distances(P)} |lengthFiber(S, r)| = |S|",
+        "formal": "S ⊆ P.offDiag → Σ_{r ∈ distances P} |lengthFiber S r| = |S|"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 13,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    },
+    {
+      "id": "equalLengthPairs_card",
+      "lean": "OAI.ErdosDistinctDistances.equalLengthPairs_card",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "equalLengthPairs",
+          "kind": "uses"
+        },
+        {
+          "id": "lengthFiber",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "пар одинаковой длины столько, сколько в сумме квадратов размеров групп",
+        "plain": "|equalLengthPairs(S)| = Σ_r |lengthFiber(S, r)|²",
+        "formal": "S ⊆ P.offDiag → |equalLengthPairs S| = Σ_{r ∈ distances P} |lengthFiber S r|²"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 22,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    },
+    {
+      "id": "equalLengthPairs_lower_bound",
+      "lean": "OAI.ErdosDistinctDistances.equalLengthPairs_lower_bound",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "equalLengthPairs",
+          "kind": "uses"
+        },
+        {
+          "id": "equalLengthPairs_card",
+          "kind": "uses"
+        },
+        {
+          "id": "lengthFiber",
+          "kind": "uses"
+        },
+        {
+          "id": "sum_lengthFiber_card",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если групп мало, то хотя бы в одной много отрезков, и пар одинаковой длины становится много",
+        "plain": "|S|² ≤ D(P) · |equalLengthPairs(S)|: по сути неравенство Коши-Буняковского для сумм по длинам",
+        "formal": "S ⊆ P.offDiag → |S|² ≤ D(P) · |equalLengthPairs S|"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 8
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    },
+    {
+      "id": "coe_distances",
+      "lean": "OAI.ErdosDistinctDistances.coe_distances",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:coe_distances",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "D(P) — это ровно длины отрезков между разными точками P",
+        "plain": "множество distances(P) состоит ровно из расстояний ‖p − q‖ между различными точками P",
+        "formal": "↑(distances P) = {r | ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ ‖p − q‖ = r}"
+      },
+      "domains": {
+        "геометрия и расстояния": 18,
+        "комбинаторика и подсчёт": 3
+      },
+      "member_of": [
+        "chunk:coe_distances"
+      ]
+    },
+    {
+      "id": "zero_not_mem_distances",
+      "lean": "OAI.ErdosDistinctDistances.zero_not_mem_distances",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:coe_distances",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distance_pos",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "длины ноль среди них нет",
+        "plain": "0 не лежит в distances(P)",
+        "formal": "0 ∉ distances P"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 2
+      },
+      "member_of": [
+        "chunk:coe_distances"
+      ]
+    },
+    {
+      "id": "distances_mono",
+      "lean": "OAI.ErdosDistinctDistances.distances_mono",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:coe_distances",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если добавить точки, разных длин не станет меньше",
+        "plain": "если P ⊆ Q, то distances(P) ⊆ distances(Q)",
+        "formal": "P ⊆ Q → distances P ⊆ distances Q"
+      },
+      "domains": {
+        "геометрия и расстояния": 5,
+        "комбинаторика и подсчёт": 4
+      },
+      "member_of": [
+        "chunk:coe_distances"
+      ]
+    },
+    {
+      "id": "failure_gives_regime",
+      "lean": "OAI.ErdosDistinctDistances.failure_gives_regime",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:failure_gives_regime",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "one_le_card_distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если в пространстве размерности 3 и больше оценка «разных длин хотя бы c·N^{2/d}» не работает ни при каком c, то найдутся всё большие наборы точек, где разных длин совсем мало",
+        "plain": "при d ≥ 3: если оценка D(P) ≥ c·|P|^{2/d} неверна при любом c > 0, то существует последовательность множеств P_k с |P_k| → ∞ и (1 + D(P_k)) / |P_k|^{2/d} → 0",
+        "formal": "d ≥ 3 ∧ ¬∃ c > 0, ∀ P, |P| ≥ 2 → c·|P|^{2/d} ≤ D(P) ⇒ ∃ (P_k), |P_k| ≥ 2, |P_k| → ∞, (1 + D(P_k)) / |P_k|^{2/d} → 0"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 2,
+        "геометрия и расстояния": 17,
+        "анализ и пределы": 17,
+        "линейная алгебра": 2
+      },
+      "member_of": [
+        "chunk:failure_gives_regime"
+      ]
+    },
+    {
+      "id": "regime_precludes_bound",
+      "lean": "OAI.ErdosDistinctDistances.regime_precludes_bound",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:failure_gives_regime",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "и обратно, если такие наборы есть, то оценка «разных длин хотя бы c·N^{2/d}» не может быть верной",
+        "plain": "если для последовательности P_k с |P_k| ≥ 2 имеем (1 + D(P_k)) / |P_k|^{2/d} → 0, то не существует c > 0 с D(Q) ≥ c·|Q|^{2/d} для всех Q из хотя бы двух точек",
+        "formal": "(∀ k, |P_k| ≥ 2) ∧ (1 + D(P_k)) / |P_k|^{2/d} → 0 ⇒ ¬∃ c > 0, ∀ Q, |Q| ≥ 2 → c·|Q|^{2/d} ≤ D(Q)"
+      },
+      "domains": {
+        "анализ и пределы": 9,
+        "комбинаторика и подсчёт": 2,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "chunk:failure_gives_regime"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_ne",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_self",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "разделитель точки p равен 1 в самой p и 0 во всех остальных точках",
+        "plain": "для p, q ∈ P: F_p(q) = 1 при q = p и 0 иначе",
+        "formal": "p, q ∈ P → F_p(q) = if p = q then 1 else 0"
+      },
+      "domains": {
+        "геометрия и расстояния": 2,
+        "многочлены": 4,
+        "комбинаторика и подсчёт": 4
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "degree_isolationPolynomials",
+      "lean": "OAI.ErdosDistinctDistances.degree_isolationPolynomials",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "isolationPolynomials",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "все формулы этого набора не сложнее, чем 2·D(P) + 1",
+        "plain": "все многочлены из isolationPolynomials(P) имеют полную степень не больше 2·D(P) + 1",
+        "formal": "f ∈ isolationPolynomials P → totalDegree f ≤ 2·D(P) + 1"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 11,
+        "многочлены": 19
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "isolation_zero_iff",
+      "lean": "OAI.ErdosDistinctDistances.isolation_zero_iff",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_ne",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_self",
+          "kind": "uses"
+        },
+        {
+          "id": "isolationPolynomials",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "все формулы набора одновременно равны нулю ровно в точках P и больше нигде",
+        "plain": "все многочлены из isolationPolynomials(P) обращаются в ноль в точке z ∈ ℂ^d тогда и только тогда, когда z — одна из точек P",
+        "formal": "(∀ f ∈ isolationPolynomials P, f(z) = 0) ↔ ∃ p ∈ P, z = p"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 19,
+        "геометрия и расстояния": 5,
+        "многочлены": 15
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "elementary_card_bound",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:eval_physicalSeparator",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "finrank_restrictDegree",
+          "kind": "uses"
+        },
+        {
+          "id": "linearIndependent_physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много",
+        "plain": "|P| ≤ (2·D(P) + 1)^d",
+        "formal": "|P| ≤ (2·D(P) + 1)^d"
+      },
+      "domains": {
+        "многочлены": 10,
+        "линейная алгебра": 11,
+        "комбинаторика и подсчёт": 8
+      },
+      "member_of": [
+        "chunk:eval_physicalSeparator"
+      ]
+    },
+    {
+      "id": "equalLengthPairs_lower_bound_real",
+      "lean": "OAI.ErdosDistinctDistances.equalLengthPairs_lower_bound_real",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "equalLengthPairs",
+          "kind": "uses"
+        },
+        {
+          "id": "equalLengthPairs_lower_bound",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если разных длин мало, то отрезков одинаковой длины обязательно много",
+        "plain": "|S|² / (1 + D(P)) ≤ |equalLengthPairs(S)|: при малом числе различных расстояний пар отрезков равной длины много",
+        "formal": "S ⊆ P.offDiag → |S|² / (1 + D(P)) ≤ |equalLengthPairs S| (в ℝ)"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 4
+      },
+      "member_of": [
+        "chunk:equalLengthPairs_lower_bound_real"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "audience": "combinatorics",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 34,
+      "изложено явно": 34,
+      "свёрнуто": 0,
+      "предложений": 40
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 0.45,
+      "known_domains": {
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "familiarity": 0.8,
+      "known_domains": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.28
+      }
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "familiarity": 0.57,
+      "known_domains": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.41
+      }
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "familiarity": 0.5,
+      "known_domains": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.77
+      }
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "familiarity": 0.45,
+      "known_domains": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.97,
+        "анализ и пределы": 0.19,
+        "линейная алгебра": 0.01
+      }
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 0.45,
+      "known_domains_before": {
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.55,
+        "комбинаторика и подсчёт": 0.45
+      },
+      "introduced": [
+        "Point",
+        "distances"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "title": "Пары отрезков одинаковой длины",
+      "familiarity": 0.8,
+      "known_domains_before": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.28
+      },
+      "profile": {
+        "геометрия и расстояния": 0.27,
+        "комбинаторика и подсчёт": 0.73
+      },
+      "introduced": [
+        "lengthFiber",
+        "sum_lengthFiber_card",
+        "equalLengthPairs",
+        "equalLengthPairs_card",
+        "equalLengthPairs_lower_bound",
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "title": "Основные свойства множества расстояний",
+      "familiarity": 0.57,
+      "known_domains_before": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.41
+      },
+      "profile": {
+        "геометрия и расстояния": 0.73,
+        "комбинаторика и подсчёт": 0.27
+      },
+      "introduced": [
+        "zero_not_mem_distances",
+        "coe_distances",
+        "distances_mono"
+      ],
+      "relies_on_earlier": [
+        "mem_distances"
+      ]
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "title": "Асимптотика: когда оценка D(P) ≥ c·|P|^{2/d} не выполняется",
+      "familiarity": 0.5,
+      "known_domains_before": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.77
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 0.19,
+        "геометрия и расстояния": 0.4,
+        "анализ и пределы": 0.38,
+        "линейная алгебра": 0.03
+      },
+      "introduced": [
+        "distances_nonempty",
+        "one_le_card_distances",
+        "failure_gives_regime",
+        "regime_precludes_bound"
+      ],
+      "relies_on_earlier": [
+        "mem_distances"
+      ]
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "title": "Многочлены-разделители и оценка числа точек",
+      "familiarity": 0.45,
+      "known_domains_before": {
+        "комбинаторика и подсчёт": 1.0,
+        "геометрия и расстояния": 0.97,
+        "анализ и пределы": 0.19,
+        "линейная алгебра": 0.01
+      },
+      "profile": {
+        "геометрия и расстояния": 0.14,
+        "комбинаторика и подсчёт": 0.31,
+        "многочлены": 0.48,
+        "линейная алгебра": 0.06
+      },
+      "introduced": [
+        "complexPoint",
+        "squaredDistancePolynomial",
+        "eval_squaredDistancePolynomial",
+        "separatorFactor",
+        "physicalSeparator",
+        "eval_physicalSeparator_self",
+        "degree_separatorFactor",
+        "degree_physicalSeparator",
+        "eval_physicalSeparator_ne",
+        "linearIndependent_physicalSeparator",
+        "isolationPolynomials",
+        "degree_isolationPolynomials",
+        "finrank_restrictDegree",
+        "elementary_card_bound",
+        "eval_physicalSeparator",
+        "isolation_zero_iff"
+      ],
+      "relies_on_earlier": [
+        "distance_pos",
+        "mem_distances"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Ниже результаты файла, сгруппированные по смысловым частям.",
+      "function": "announce_many",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "",
+      "refs": []
+    },
+    {
+      "text": "Постановка и конструкция.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Введём обозначение: Point d — точки d-мерного евклидова пространства.",
+      "function": "define",
+      "nodes": [
+        "Point"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: D(P) — число различных расстояний между различными точками P.",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P (лемма 1).",
+      "function": "known",
+      "nodes": [
+        "mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Пары отрезков одинаковой длины.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Введём обозначение: lengthFiber(S, r) — отрезки из S длины r.",
+      "function": "define",
+      "nodes": [
+        "lengthFiber"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Ключевое свойство: для S ⊆ P × P без диагонали: Σ_{r ∈ distances(P)} |lengthFiber(S, r)| = |S| (лемма 2).",
+      "function": "property",
+      "nodes": [
+        "sum_lengthFiber_card"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: equalLengthPairs(S) — упорядоченные пары отрезков из S одинаковой длины.",
+      "function": "define",
+      "nodes": [
+        "equalLengthPairs"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Заметим, что |equalLengthPairs(S)| = Σ_r |lengthFiber(S, r)|² (лемма 3).",
+      "function": "property",
+      "nodes": [
+        "equalLengthPairs_card"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Получаем оценку: |S|² ≤ D(P) · |equalLengthPairs(S)|: по сути неравенство Коши-Буняковского для сумм по длинам (лемма 4, из утверждений 3 и 2).",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": [
+        "equalLengthPairs_card",
+        "sum_lengthFiber_card"
+      ]
+    },
+    {
+      "text": "Отсюда |S|² / (1 + D(P)) ≤ |equalLengthPairs(S)|: при малом числе различных расстояний пар отрезков равной длины много (теорема 5, из утверждения 4).",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": [
+        "equalLengthPairs_lower_bound"
+      ]
+    },
+    {
+      "text": "Основные свойства множества расстояний.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:coe_distances",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что каждое расстояние r из distances(P) положительно (лемма 6, из утверждения 1).",
+      "function": "known",
+      "nodes": [
+        "distance_pos"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Ключевое свойство: 0 не лежит в distances(P) (теорема 7, из утверждения 6).",
+      "function": "property",
+      "nodes": [
+        "zero_not_mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "distance_pos"
+      ]
+    },
+    {
+      "text": "Заметим, что множество distances(P) состоит ровно из расстояний ‖p − q‖ между различными точками P (теорема 8).",
+      "function": "property",
+      "nodes": [
+        "coe_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": []
+    },
+    {
+      "text": "Ключевое свойство: если P ⊆ Q, то distances(P) ⊆ distances(Q) (теорема 9, из утверждения 1).",
+      "function": "property",
+      "nodes": [
+        "distances_mono"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Асимптотика: когда оценка D(P) ≥ c·|P|^{2/d} не выполняется.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Заметим, что если в P хотя бы две точки, то distances(P) непусто (лемма 10, из утверждения 1).",
+      "function": "property",
+      "nodes": [
+        "distances_nonempty"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Получаем оценку: если в P хотя бы две точки, то D(P) ≥ 1 (лемма 11, из утверждения 10).",
+      "function": "bound",
+      "nodes": [
+        "one_le_card_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "distances_nonempty"
+      ]
+    },
+    {
+      "text": "Следовательно, при d ≥ 3: если оценка D(P) ≥ c·|P|^{2/d} неверна при любом c > 0, то существует последовательность множеств P_k с |P_k| → ∞ и (1 + D(P_k)) / |P_k|^{2/d} → 0 (теорема 12, из утверждения 11).",
+      "function": "bound",
+      "nodes": [
+        "failure_gives_regime"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "one_le_card_distances"
+      ]
+    },
+    {
+      "text": "Получаем оценку: если для последовательности P_k с |P_k| ≥ 2 имеем (1 + D(P_k)) / |P_k|^{2/d} → 0, то не существует c > 0 с D(Q) ≥ c·|Q|^{2/d} для всех Q из хотя бы двух точек (теорема 13).",
+      "function": "bound",
+      "nodes": [
+        "regime_precludes_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Многочлены-разделители и оценка числа точек.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Введём обозначение: complexPoint q — координаты точки q как комплексные числа: так q можно подставлять в многочлены над ℂ.",
+      "function": "define",
+      "nodes": [
+        "complexPoint"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p.",
+      "function": "define",
+      "nodes": [
+        "squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Вычислим значения: f_p(q) = dist(p, q)² (лемма 14).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что степень f_p не больше 2 (лемма 15).",
+      "function": "known",
+      "nodes": [
+        "degree_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Введём вспомогательный объект: множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p.",
+      "function": "construct",
+      "nodes": [
+        "separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Определим конструкцию: разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P).",
+      "function": "construct",
+      "nodes": [
+        "physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Вычислим значения: F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0) (лемма 16, из утверждений 6 и 14).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_self"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "distance_pos",
+        "eval_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Отсюда степень каждого множителя G_{p,r} не больше 2 (лемма 17, из утверждения 15).",
+      "function": "bound",
+      "nodes": [
+        "degree_separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Получаем оценку: степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2 (лемма 18, из утверждения 17).",
+      "function": "bound",
+      "nodes": [
+        "degree_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_separatorFactor"
+      ]
+    },
+    {
+      "text": "Вычислим значения: F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль (лемма 19, из утверждений 14 и 1).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_ne"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_squaredDistancePolynomial",
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Ключевое свойство: семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю (лемма 20, из утверждений 19 и 16).",
+      "function": "property",
+      "nodes": [
+        "linearIndependent_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Введём вспомогательный объект: isolationPolynomials(P) — конечный набор многочленов, построенный из разделителей F_p.",
+      "function": "construct",
+      "nodes": [
+        "isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Следовательно, все многочлены из isolationPolynomials(P) имеют полную степень не больше 2·D(P) + 1 (теорема 21, из утверждения 18).",
+      "function": "bound",
+      "nodes": [
+        "degree_isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator"
+      ]
+    },
+    {
+      "text": "Заметим, что многочлены от d переменных со степенью не больше L по каждой переменной образуют пространство размерности (L + 1)^d (лемма 22).",
+      "function": "property",
+      "nodes": [
+        "finrank_restrictDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Получаем оценку: |P| ≤ (2·D(P) + 1)^d (теорема 23, из утверждений 18, 22 и 20).",
+      "function": "bound",
+      "nodes": [
+        "elementary_card_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator",
+        "finrank_restrictDegree",
+        "linearIndependent_physicalSeparator"
+      ]
+    },
+    {
+      "text": "Вычислим значения: для p, q ∈ P: F_p(q) = 1 при q = p и 0 иначе (теорема 24, из утверждений 19 и 16).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Вычислим значения: все многочлены из isolationPolynomials(P) обращаются в ноль в точке z ∈ ℂ^d тогда и только тогда, когда z — одна из точек P (теорема 25, из утверждений 19 и 16).",
+      "function": "evaluate",
+      "nodes": [
+        "isolation_zero_iff"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "audience": "school",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 34,
+      "изложено явно": 29,
+      "свёрнуто": 5,
+      "предложений": 38
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 0.0,
+      "known_domains": {}
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "familiarity": 0.26,
+      "known_domains": {
+        "геометрия и расстояния": 0.28,
+        "комбинаторика и подсчёт": 0.23
+      }
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "familiarity": 0.44,
+      "known_domains": {
+        "геометрия и расстояния": 0.64,
+        "комбинаторика и подсчёт": 0.36
+      }
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "familiarity": 0.45,
+      "known_domains": {
+        "геометрия и расстояния": 0.77,
+        "комбинаторика и подсчёт": 0.73
+      }
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "familiarity": 0.4,
+      "known_domains": {
+        "геометрия и расстояния": 0.97,
+        "комбинаторика и подсчёт": 0.82,
+        "анализ и пределы": 0.19,
+        "линейная алгебра": 0.01
+      }
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 0.0,
+      "known_domains_before": {},
+      "profile": {
+        "геометрия и расстояния": 0.55,
+        "комбинаторика и подсчёт": 0.45
+      },
+      "introduced": [
+        "Point",
+        "distances",
+        "mem_distances"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "title": "Основные свойства множества расстояний",
+      "familiarity": 0.26,
+      "known_domains_before": {
+        "геометрия и расстояния": 0.28,
+        "комбинаторика и подсчёт": 0.23
+      },
+      "profile": {
+        "геометрия и расстояния": 0.73,
+        "комбинаторика и подсчёт": 0.27
+      },
+      "introduced": [
+        "distance_pos",
+        "zero_not_mem_distances",
+        "coe_distances",
+        "distances_mono"
+      ],
+      "relies_on_earlier": [
+        "mem_distances"
+      ]
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "title": "Пары отрезков одинаковой длины",
+      "familiarity": 0.44,
+      "known_domains_before": {
+        "геометрия и расстояния": 0.64,
+        "комбинаторика и подсчёт": 0.36
+      },
+      "profile": {
+        "геометрия и расстояния": 0.27,
+        "комбинаторика и подсчёт": 0.73
+      },
+      "introduced": [
+        "lengthFiber",
+        "equalLengthPairs",
+        "equalLengthPairs_lower_bound",
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "title": "Асимптотика: когда оценка D(P) ≥ c·|P|^{2/d} не выполняется",
+      "familiarity": 0.45,
+      "known_domains_before": {
+        "геометрия и расстояния": 0.77,
+        "комбинаторика и подсчёт": 0.73
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 0.19,
+        "геометрия и расстояния": 0.4,
+        "анализ и пределы": 0.38,
+        "линейная алгебра": 0.03
+      },
+      "introduced": [
+        "one_le_card_distances",
+        "failure_gives_regime",
+        "regime_precludes_bound"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "title": "Многочлены-разделители и оценка числа точек",
+      "familiarity": 0.4,
+      "known_domains_before": {
+        "геометрия и расстояния": 0.97,
+        "комбинаторика и подсчёт": 0.82,
+        "анализ и пределы": 0.19,
+        "линейная алгебра": 0.01
+      },
+      "profile": {
+        "геометрия и расстояния": 0.14,
+        "комбинаторика и подсчёт": 0.31,
+        "многочлены": 0.48,
+        "линейная алгебра": 0.06
+      },
+      "introduced": [
+        "complexPoint",
+        "squaredDistancePolynomial",
+        "eval_squaredDistancePolynomial",
+        "separatorFactor",
+        "physicalSeparator",
+        "degree_physicalSeparator",
+        "eval_physicalSeparator_self",
+        "eval_physicalSeparator_ne",
+        "linearIndependent_physicalSeparator",
+        "isolationPolynomials",
+        "degree_isolationPolynomials",
+        "finrank_restrictDegree",
+        "elementary_card_bound",
+        "eval_physicalSeparator",
+        "isolation_zero_iff"
+      ],
+      "relies_on_earlier": [
+        "distance_pos",
+        "mem_distances"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Расскажем по частям, что доказано в этом файле.",
+      "function": "announce_many",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "",
+      "refs": []
+    },
+    {
+      "text": "Сначала разберёмся, с чем работаем.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Обозначим так: точки — это места в пространстве, у каждой d координат.",
+      "function": "define",
+      "nodes": [
+        "Point"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Договоримся: D(P) — сколько разных длин отрезков встречается между точками.",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Важное свойство: каждая длина из списка — это расстояние между какими-то двумя нашими точками (факт 1).",
+      "function": "property",
+      "nodes": [
+        "mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Простые свойства длин.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:coe_distances",
+      "refs": []
+    },
+    {
+      "text": "Отсюда получается, что все эти длины больше нуля (факт 2, следует из факта 1).",
+      "function": "bound",
+      "nodes": [
+        "distance_pos"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Важное свойство: длины ноль среди них нет (главный факт 3, следует из факта 2).",
+      "function": "property",
+      "nodes": [
+        "zero_not_mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "distance_pos"
+      ]
+    },
+    {
+      "text": "Важное свойство: D(P) — это ровно длины отрезков между разными точками P (главный факт 4).",
+      "function": "property",
+      "nodes": [
+        "coe_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": []
+    },
+    {
+      "text": "Важное свойство: если добавить точки, разных длин не станет меньше (главный факт 5, следует из факта 1).",
+      "function": "property",
+      "nodes": [
+        "distances_mono"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Отрезки одинаковой длины.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Обозначим так: соберём в группу все отрезки длины r.",
+      "function": "define",
+      "nodes": [
+        "lengthFiber"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Договоримся: посмотрим на пары отрезков одинаковой длины.",
+      "function": "define",
+      "nodes": [
+        "equalLengthPairs"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Значит, если групп мало, то хотя бы в одной много отрезков, и пар одинаковой длины становится много (факт 6).",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound"
+      ],
+      "collapsed": [
+        "sum_lengthFiber_card",
+        "equalLengthPairs_card"
+      ],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Несколько технических проверок мы пропускаем.",
+      "function": "omitted",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "omitted",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Выходит, что если разных длин мало, то отрезков одинаковой длины обязательно много (главный факт 7, следует из факта 6).",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": [
+        "equalLengthPairs_lower_bound"
+      ]
+    },
+    {
+      "text": "Что будет, если точек очень много.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Значит, D(P) хотя бы 1 (факт 8).",
+      "function": "bound",
+      "nodes": [
+        "one_le_card_distances"
+      ],
+      "collapsed": [
+        "distances_nonempty"
+      ],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Несколько технических проверок мы пропускаем.",
+      "function": "omitted",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "omitted",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Выходит, что если в пространстве размерности 3 и больше оценка «разных длин хотя бы c·N^{2/d}» не работает ни при каком c, то найдутся всё большие наборы точек, где разных длин совсем мало (главный факт 9, следует из факта 8).",
+      "function": "bound",
+      "nodes": [
+        "failure_gives_regime"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "one_le_card_distances"
+      ]
+    },
+    {
+      "text": "Значит, и обратно, если такие наборы есть, то оценка «разных длин хотя бы c·N^{2/d}» не может быть верной (главный факт 10).",
+      "function": "bound",
+      "nodes": [
+        "regime_precludes_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    },
+    {
+      "text": "Формулы-разделители: сколько может быть точек.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Обозначим так: координаты точки можно подставлять в наши формулы.",
+      "function": "define",
+      "nodes": [
+        "complexPoint"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Договоримся: для точки p есть формула, которая считает квадрат расстояния до p.",
+      "function": "define",
+      "nodes": [
+        "squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Проверим, что получается: если подставить в формулу точку q, получится квадрат расстояния от p до q (факт 11).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Теперь придумаем формулу: из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё.",
+      "function": "construct",
+      "nodes": [
+        "separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Построим вспомогательную формулу: перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p.",
+      "function": "construct",
+      "nodes": [
+        "physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Отсюда получается, что сложность разделителя зависит только от числа разных длин, а не от числа точек (факт 12).",
+      "function": "bound",
+      "nodes": [
+        "degree_physicalSeparator"
+      ],
+      "collapsed": [
+        "degree_squaredDistancePolynomial",
+        "degree_separatorFactor"
+      ],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Несколько технических проверок мы пропускаем.",
+      "function": "omitted",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "omitted",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Проверим, что получается: в своей точке p разделитель равен 1 (факт 13, следует из фактов 2 и 11).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_self"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "distance_pos",
+        "eval_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Проверим, что получается: в любой другой точке разделитель равен 0 (факт 14, следует из фактов 11 и 1).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_ne"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_squaredDistancePolynomial",
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Важное свойство: ни один разделитель нельзя собрать из других (факт 15, следует из фактов 14 и 13).",
+      "function": "property",
+      "nodes": [
+        "linearIndependent_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Теперь придумаем формулу: из разделителей собирается набор формул.",
+      "function": "construct",
+      "nodes": [
+        "isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Выходит, что все формулы этого набора не сложнее, чем 2·D(P) + 1 (главный факт 16, следует из факта 12).",
+      "function": "bound",
+      "nodes": [
+        "degree_isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator"
+      ]
+    },
+    {
+      "text": "Важное свойство: формул от d букв, где каждая буква стоит в степени не выше L, ровно (L + 1)^d «независимых направлений» (факт 17).",
+      "function": "property",
+      "nodes": [
+        "finrank_restrictDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Значит, точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много (главный факт 18, следует из фактов 12, 17 и 15).",
+      "function": "bound",
+      "nodes": [
+        "elementary_card_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator",
+        "finrank_restrictDegree",
+        "linearIndependent_physicalSeparator"
+      ]
+    },
+    {
+      "text": "Проверим, что получается: разделитель точки p равен 1 в самой p и 0 во всех остальных точках (главный факт 19, следует из фактов 14 и 13).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Проверим, что получается: все формулы набора одновременно равны нулю ровно в точках P и больше нигде (главный факт 20, следует из фактов 14 и 13).",
+      "function": "evaluate",
+      "nodes": [
+        "isolation_zero_iff"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    }
+  ]
+}

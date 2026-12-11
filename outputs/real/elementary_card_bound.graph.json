@@ -1,0 +1,1823 @@
+{
+  "theorem": "OAI.ErdosDistinctDistances.elementary_card_bound",
+  "goals": [
+    "elementary_card_bound"
+  ],
+  "source": "lean2graph: project-683cb2be9fa7ff9d",
+  "chains": [
+    {
+      "id": "setup",
+      "titles": {
+        "kid": "Сначала разберёмся, с чем работаем",
+        "plain": "Постановка и конструкция",
+        "formal": "Конструкция"
+      }
+    },
+    {
+      "id": "hv",
+      "titles": {
+        "kid": "Первая линия: разделители не слишком сложны и помещаются в V",
+        "plain": "Первая линия: оценка степени, разделители лежат в V",
+        "formal": "Оценка степени"
+      }
+    },
+    {
+      "id": "hlin",
+      "titles": {
+        "kid": "Вторая линия: какие значения принимают разделители",
+        "plain": "Вторая линия: значения разделителей и линейная независимость",
+        "formal": "Линейная независимость"
+      }
+    },
+    {
+      "id": "finrank_restrictDegree",
+      "titles": {
+        "kid": "Третья линия: сколько места в пространстве V",
+        "plain": "Третья линия: размерность V",
+        "formal": "Размерность"
+      }
+    },
+    {
+      "id": "goal",
+      "titles": {
+        "kid": "Собираем всё вместе",
+        "plain": "Сборка",
+        "formal": "Завершение"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "d",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / d",
+      "kind": "object",
+      "role": "main",
+      "chain": "setup",
+      "function": "object",
+      "deps": [],
+      "texts": {
+        "kid": "размерность пространства равна d: это может быть плоскость, обычное пространство или ещё больше измерений",
+        "plain": "d — размерность пространства",
+        "formal": "d ∈ ℕ"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "P",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / P",
+      "kind": "object",
+      "role": "main",
+      "chain": "setup",
+      "function": "object",
+      "deps": [],
+      "texts": {
+        "kid": "у нас есть несколько точек P в пространстве",
+        "plain": "P — конечное множество точек в d-мерном евклидовом пространстве",
+        "formal": "P ⊆ ℝ^d — конечное множество, |P| — его мощность"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "Point",
+      "lean": "OAI.ErdosDistinctDistances.Point",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [],
+      "texts": {
+        "kid": "точки — это места в пространстве, у каждой d координат",
+        "plain": "Point d — точки d-мерного евклидова пространства",
+        "formal": "Point d — точка евклидова пространства ℝ^d"
+      },
+      "domains": {
+        "геометрия и расстояния": 1
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "distances",
+      "lean": "OAI.ErdosDistinctDistances.distances",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "D(P) — сколько разных длин отрезков встречается между точками",
+        "plain": "D(P) — число различных расстояний между различными точками P",
+        "formal": "D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q}"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 4,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "mem_distances",
+      "lean": "OAI.ErdosDistinctDistances.mem_distances",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hlin",
+      "function": "property",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждая длина из списка — это расстояние между какими-то двумя нашими точками",
+        "plain": "r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P",
+        "formal": "r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 5,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "distance_pos",
+      "lean": "OAI.ErdosDistinctDistances.distance_pos",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "dist_pos",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "все эти длины больше нуля",
+        "plain": "каждое расстояние r из distances(P) положительно",
+        "formal": "r ∈ distances P ⇒ r > 0"
+      },
+      "domains": {
+        "геометрия и расстояния": 9,
+        "комбинаторика и подсчёт": 3
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "complexPoint",
+      "lean": "OAI.ErdosDistinctDistances.complexPoint",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "координаты точки можно подставлять в наши формулы",
+        "plain": "complexPoint q — координаты точки q как комплексные числа: так q можно подставлять в многочлены над ℂ",
+        "formal": "complexPoint q : Fin d → ℂ — координаты q, вложенные в ℂ^d"
+      },
+      "domains": {
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "для точки p есть формула, которая считает квадрат расстояния до p",
+        "plain": "для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p",
+        "formal": "f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d]"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 3,
+        "многочлены": 8,
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "eval_squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.eval_squaredDistancePolynomial",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hlin",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "dist_sq_eq",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_C",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_X",
+          "kind": "uses"
+        },
+        {
+          "id": "map_pow",
+          "kind": "uses"
+        },
+        {
+          "id": "map_sub",
+          "kind": "uses"
+        },
+        {
+          "id": "map_sum",
+          "kind": "uses"
+        },
+        {
+          "id": "sub_sq_comm",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "если подставить в формулу точку q, получится квадрат расстояния от p до q",
+        "plain": "f_p(q) = dist(p, q)²",
+        "formal": "eval (complexPoint q) f_p = dist(p, q)²"
+      },
+      "domains": {
+        "многочлены": 11,
+        "комбинаторика и подсчёт": 7,
+        "геометрия и расстояния": 13
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "degree_squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hv",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "totalDegree_finsetSum_le",
+          "kind": "uses"
+        },
+        {
+          "id": "totalDegree_pow",
+          "kind": "uses"
+        },
+        {
+          "id": "totalDegree_sub",
+          "kind": "uses"
+        },
+        {
+          "id": "mul_le_mul_left",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "формула для квадрата расстояния простая: в ней только квадраты",
+        "plain": "степень f_p не больше 2",
+        "formal": "totalDegree f_p ≤ 2"
+      },
+      "domains": {
+        "многочлены": 13,
+        "комбинаторика и подсчёт": 4,
+        "геометрия и расстояния": 2
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.separatorFactor",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё",
+        "plain": "множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p",
+        "formal": "G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r"
+      },
+      "domains": {
+        "многочлены": 6
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.physicalSeparator",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p",
+        "plain": "разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P)",
+        "formal": "F_p = ∏_{r ∈ distances P} G_{p,r}"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 2,
+        "многочлены": 3
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "degree_separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hv",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "totalDegree_C",
+          "kind": "uses"
+        },
+        {
+          "id": "totalDegree_mul",
+          "kind": "uses"
+        },
+        {
+          "id": "totalDegree_sub",
+          "kind": "uses"
+        },
+        {
+          "id": "zero_le",
+          "kind": "uses"
+        },
+        {
+          "id": "max_eq_left",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждый множитель тоже не сложнее квадрата",
+        "plain": "степень каждого множителя G_{p,r} не больше 2",
+        "formal": "totalDegree G_{p,r} ≤ 2"
+      },
+      "domains": {
+        "многочлены": 14
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "degree_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hv",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "sum_le_sum",
+          "kind": "uses"
+        },
+        {
+          "id": "totalDegree_finsetProd",
+          "kind": "uses"
+        },
+        {
+          "id": "mul_comm",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "degree_separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "сложность разделителя зависит только от числа разных длин, а не от числа точек",
+        "plain": "степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2",
+        "formal": "totalDegree F_p ≤ 2·D(P)"
+      },
+      "domains": {
+        "многочлены": 5,
+        "комбинаторика и подсчёт": 6
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_self",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "prod_eq_one",
+          "kind": "uses"
+        },
+        {
+          "id": "map_prod",
+          "kind": "uses"
+        },
+        {
+          "id": "ne_of_gt",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "distance_pos",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в своей точке p разделитель равен 1",
+        "plain": "F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0)",
+        "formal": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0)"
+      },
+      "domains": {
+        "многочлены": 14,
+        "комбинаторика и подсчёт": 6,
+        "геометрия и расстояния": 10
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_ne",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "prod_eq_zero",
+          "kind": "uses"
+        },
+        {
+          "id": "map_prod",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в любой другой точке разделитель равен 0",
+        "plain": "F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль",
+        "formal": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P"
+      },
+      "domains": {
+        "многочлены": 14,
+        "комбинаторика и подсчёт": 6,
+        "геометрия и расстояния": 5
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "linearIndependent_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hlin",
+      "function": "property",
+      "deps": [
+        {
+          "id": "sum_eq_single",
+          "kind": "uses"
+        },
+        {
+          "id": "smul_eval",
+          "kind": "uses"
+        },
+        {
+          "id": "Subtype.ext",
+          "kind": "uses"
+        },
+        {
+          "id": "linearIndependent_iff'",
+          "kind": "uses"
+        },
+        {
+          "id": "map_sum",
+          "kind": "uses"
+        },
+        {
+          "id": "map_zero",
+          "kind": "uses"
+        },
+        {
+          "id": "Point",
+          "kind": "uses"
+        },
+        {
+          "id": "complexPoint",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_ne",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_self",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "ни один разделитель нельзя собрать из других",
+        "plain": "семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю",
+        "formal": "семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная)"
+      },
+      "domains": {
+        "многочлены": 8,
+        "комбинаторика и подсчёт": 6,
+        "линейная алгебра": 3
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "finrank_restrictDegree",
+      "lean": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "finrank_restrictDegree",
+      "function": "property",
+      "deps": [
+        {
+          "id": "ext",
+          "kind": "uses"
+        },
+        {
+          "id": "Finsupp.ext",
+          "kind": "uses"
+        },
+        {
+          "id": "card_congr",
+          "kind": "uses"
+        },
+        {
+          "id": "finrank_eq_card_basis",
+          "kind": "uses"
+        },
+        {
+          "id": "lt_succ_iff",
+          "kind": "uses"
+        },
+        {
+          "id": "Subtype.ext",
+          "kind": "uses"
+        },
+        {
+          "id": "funext",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "формул от d букв, где каждая буква стоит в степени не выше L, ровно (L + 1)^d «независимых направлений»",
+        "plain": "многочлены от d переменных со степенью не больше L по каждой переменной образуют пространство размерности (L + 1)^d",
+        "formal": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1)^d"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 16,
+        "линейная алгебра": 8,
+        "многочлены": 12
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "V",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / V",
+      "kind": "step",
+      "role": "main",
+      "chain": "hv",
+      "function": "define",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "distances",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "«пространство» V — это все формулы, где каждая буква стоит в степени не выше 2·D(P)",
+        "plain": "V — пространство многочленов, у которых степень по каждой переменной не больше 2·D(P)",
+        "formal": "V := restrictDegree (Fin d) ℂ (2·D(P)) — ограничение степени по каждой переменной"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "hv",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / hv",
+      "kind": "step",
+      "role": "main",
+      "chain": "hv",
+      "function": "step",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "V",
+          "kind": "premise"
+        },
+        {
+          "id": "mem_restrictTotalDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "restrictTotalDegree_le_restrictDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "Point",
+          "kind": "cites"
+        },
+        {
+          "id": "degree_physicalSeparator",
+          "kind": "cites"
+        },
+        {
+          "id": "distances",
+          "kind": "cites"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "все наши разделители помещаются в V",
+        "plain": "каждый F_p лежит в V: его полная степень не больше 2·D(P), а значит, и степень по каждой переменной",
+        "formal": "F_p ∈ V для всех p ∈ P"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "v",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / v",
+      "kind": "step",
+      "role": "main",
+      "chain": "hlin",
+      "function": "define",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "V",
+          "kind": "premise"
+        },
+        {
+          "id": "hv",
+          "kind": "premise"
+        },
+        {
+          "id": "Point",
+          "kind": "cites"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "соберём разделители в один набор",
+        "plain": "v — семейство (F_p)_{p ∈ P}, рассматриваемое как набор векторов пространства V",
+        "formal": "v : P → V, v(p) = F_p"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "hlin",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / hlin",
+      "kind": "step",
+      "role": "main",
+      "chain": "hlin",
+      "function": "step",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "V",
+          "kind": "premise"
+        },
+        {
+          "id": "v",
+          "kind": "premise"
+        },
+        {
+          "id": "of_comp",
+          "kind": "cites"
+        },
+        {
+          "id": "Point",
+          "kind": "cites"
+        },
+        {
+          "id": "linearIndependent_physicalSeparator",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "наши разделители независимы и внутри V",
+        "plain": "семейство v линейно независимо в V",
+        "formal": "v линейно независимо над ℂ"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "hcard",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / hcard",
+      "kind": "step",
+      "role": "main",
+      "chain": "finrank_restrictDegree",
+      "function": "step",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "V",
+          "kind": "premise"
+        },
+        {
+          "id": "v",
+          "kind": "premise"
+        },
+        {
+          "id": "hlin",
+          "kind": "premise"
+        },
+        {
+          "id": "fintype_card_le_finrank",
+          "kind": "cites"
+        },
+        {
+          "id": "Point",
+          "kind": "cites"
+        },
+        {
+          "id": "distances",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "точек не больше, чем «направлений» в V",
+        "plain": "|P| ≤ dim V: линейно независимых векторов не больше размерности",
+        "formal": "|P| ≤ finrank ℂ V"
+      },
+      "domains": {},
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "Finsupp.ext",
+      "lean": "Finsupp.ext",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {f g : α →₀ M}, (∀ (a : α), f a = g a) → f = g",
+        "plain": "∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {f g : α →₀ M}, (∀ (a : α), f a = g a) → f = g",
+        "formal": "∀ {α : Type u_1} {M : Type u_4} [inst : Zero M] {f g : α →₀ M}, (∀ (a : α), f a = g a) → f = g"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "Subtype.ext",
+      "lean": "Subtype.ext",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Sort u} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2",
+        "plain": "∀ {α : Sort u} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2",
+        "formal": "∀ {α : Sort u} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "card_congr",
+      "lean": "Fintype.card_congr",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (f : α ≃ β), Fintype.card α = Fintype.card β",
+        "plain": "∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (f : α ≃ β), Fintype.card α = Fintype.card β",
+        "formal": "∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (f : α ≃ β), Fintype.card α = Fintype.card β"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "dist_pos",
+      "lean": "dist_pos",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "расстояние между разными точками больше нуля",
+        "plain": "расстояние между различными точками положительно",
+        "formal": "0 < dist x y ↔ x ≠ y"
+      },
+      "domains": {
+        "геометрия и расстояния": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "dist_sq_eq",
+      "lean": "EuclideanSpace.dist_sq_eq",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {𝕜 : Type u_7} [inst : RCLike 𝕜] {n : Type u_8} [inst_1 : Fintype n] (x y : EuclideanSpace 𝕜 n),\n  dist x y ^ 2 = ∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2",
+        "plain": "∀ {𝕜 : Type u_7} [inst : RCLike 𝕜] {n : Type u_8} [inst_1 : Fintype n] (x y : EuclideanSpace 𝕜 n),\n  dist x y ^ 2 = ∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2",
+        "formal": "∀ {𝕜 : Type u_7} [inst : RCLike 𝕜] {n : Type u_8} [inst_1 : Fintype n] (x y : EuclideanSpace 𝕜 n),\n  dist x y ^ 2 = ∑ i, dist (x.ofLp i) (y.ofLp i) ^ 2"
+      },
+      "domains": {
+        "геометрия и расстояния": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "eval_C",
+      "lean": "MvPolynomial.eval_C",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (a : R), (MvPolynomial.eval f) (MvPolynomial.C a) = a",
+        "plain": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (a : R), (MvPolynomial.eval f) (MvPolynomial.C a) = a",
+        "formal": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (a : R), (MvPolynomial.eval f) (MvPolynomial.C a) = a"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "eval_X",
+      "lean": "MvPolynomial.eval_X",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (n : σ),\n  (MvPolynomial.eval f) (MvPolynomial.X n) = f n",
+        "plain": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (n : σ),\n  (MvPolynomial.eval f) (MvPolynomial.X n) = f n",
+        "formal": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] {f : σ → R} (n : σ),\n  (MvPolynomial.eval f) (MvPolynomial.X n) = f n"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "ext",
+      "lean": "Fin.ext",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {n : ℕ} {a b : Fin n}, ↑a = ↑b → a = b",
+        "plain": "∀ {n : ℕ} {a b : Fin n}, ↑a = ↑b → a = b",
+        "formal": "∀ {n : ℕ} {a b : Fin n}, ↑a = ↑b → a = b"
+      },
+      "domains": {},
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "finrank_eq_card_basis",
+      "lean": "Module.finrank_eq_card_basis",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "число «направлений» равно числу элементов базиса",
+        "plain": "размерность пространства равна числу элементов его базиса",
+        "formal": "finrank R M = |ι| для базиса ι → M"
+      },
+      "domains": {
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "fintype_card_le_finrank",
+      "lean": "LinearIndependent.fintype_card_le_finrank",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "независимых формул не может быть больше, чем «направлений» в пространстве",
+        "plain": "линейно независимых векторов не больше, чем размерность пространства",
+        "formal": "|ι| ≤ finrank V для линейно независимого семейства ι → V"
+      },
+      "domains": {
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "funext",
+      "lean": "funext",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g",
+        "plain": "∀ {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g",
+        "formal": "∀ {α : Sort u} {β : α → Sort v} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g"
+      },
+      "domains": {},
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "linearIndependent_iff'",
+      "lean": "linearIndependent_iff'",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {ι : Type u'} {R : Type u_2} {M : Type u_4} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  {v : ι → M}, LinearIndependent R v ↔ ∀ (s : Finset ι) (g : ι → R), ∑ i ∈ s, g i • v i = 0 → ∀ i ∈ s, g i = 0",
+        "plain": "∀ {ι : Type u'} {R : Type u_2} {M : Type u_4} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  {v : ι → M}, LinearIndependent R v ↔ ∀ (s : Finset ι) (g : ι → R), ∑ i ∈ s, g i • v i = 0 → ∀ i ∈ s, g i = 0",
+        "formal": "∀ {ι : Type u'} {R : Type u_2} {M : Type u_4} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M]\n  {v : ι → M}, LinearIndependent R v ↔ ∀ (s : Finset ι) (g : ι → R), ∑ i ∈ s, g i • v i = 0 → ∀ i ∈ s, g i = 0"
+      },
+      "domains": {
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "lt_succ_iff",
+      "lean": "Nat.lt_succ_iff",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "finrank_restrictDegree",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {m n : ℕ}, m < n.succ ↔ m ≤ n",
+        "plain": "∀ {m n : ℕ}, m < n.succ ↔ m ≤ n",
+        "formal": "∀ {m n : ℕ}, m < n.succ ↔ m ≤ n"
+      },
+      "domains": {},
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "map_pow",
+      "lean": "map_pow",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : Monoid G] [inst_2 : Monoid H]\n  [MonoidHomClass F G H] (f : F) (a : G) (n : ℕ), f (a ^ n) = f a ^ n",
+        "plain": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : Monoid G] [inst_2 : Monoid H]\n  [MonoidHomClass F G H] (f : F) (a : G) (n : ℕ), f (a ^ n) = f a ^ n",
+        "formal": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : Monoid G] [inst_2 : Monoid H]\n  [MonoidHomClass F G H] (f : F) (a : G) (n : ℕ), f (a ^ n) = f a ^ n"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "map_prod",
+      "lean": "map_prod",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : CommMonoid M] [inst_1 : CommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [MonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∏ x ∈ s, f x) = ∏ x ∈ s, g (f x)",
+        "plain": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : CommMonoid M] [inst_1 : CommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [MonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∏ x ∈ s, f x) = ∏ x ∈ s, g (f x)",
+        "formal": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : CommMonoid M] [inst_1 : CommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [MonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∏ x ∈ s, f x) = ∏ x ∈ s, g (f x)"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "map_sub",
+      "lean": "map_sub",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : AddGroup G]\n  [inst_2 : SubtractionMonoid H] [AddMonoidHomClass F G H] (f : F) (a b : G), f (a - b) = f a - f b",
+        "plain": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : AddGroup G]\n  [inst_2 : SubtractionMonoid H] [AddMonoidHomClass F G H] (f : F) (a b : G), f (a - b) = f a - f b",
+        "formal": "∀ {G : Type u_7} {H : Type u_8} {F : Type u_9} [inst : FunLike F G H] [inst_1 : AddGroup G]\n  [inst_2 : SubtractionMonoid H] [AddMonoidHomClass F G H] (f : F) (a b : G), f (a - b) = f a - f b"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "map_sum",
+      "lean": "map_sum",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : AddCommMonoid M] [inst_1 : AddCommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [AddMonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∑ x ∈ s, f x) = ∑ x ∈ s, g (f x)",
+        "plain": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : AddCommMonoid M] [inst_1 : AddCommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [AddMonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∑ x ∈ s, f x) = ∑ x ∈ s, g (f x)",
+        "formal": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : AddCommMonoid M] [inst_1 : AddCommMonoid N] {G : Type u_7}\n  [inst_2 : FunLike G M N] [AddMonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι),\n  g (∑ x ∈ s, f x) = ∑ x ∈ s, g (f x)"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "map_zero",
+      "lean": "map_zero",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {M : Type u_4} {N : Type u_5} {F : Type u_9} [inst : Zero M] [inst_1 : Zero N] [inst_2 : FunLike F M N]\n  [ZeroHomClass F M N] (f : F), f 0 = 0",
+        "plain": "∀ {M : Type u_4} {N : Type u_5} {F : Type u_9} [inst : Zero M] [inst_1 : Zero N] [inst_2 : FunLike F M N]\n  [ZeroHomClass F M N] (f : F), f 0 = 0",
+        "formal": "∀ {M : Type u_4} {N : Type u_5} {F : Type u_9} [inst : Zero M] [inst_1 : Zero N] [inst_2 : FunLike F M N]\n  [ZeroHomClass F M N] (f : F), f 0 = 0"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "max_eq_left",
+      "lean": "max_eq_left",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, b ≤ a → max a b = a",
+        "plain": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, b ≤ a → max a b = a",
+        "formal": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, b ≤ a → max a b = a"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "mem_restrictTotalDegree",
+      "lean": "MvPolynomial.mem_restrictTotalDegree",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "формула попадает в класс, если её полная степень не больше m",
+        "plain": "многочлен лежит в restrictTotalDegree m тогда и только тогда, когда его полная степень не больше m",
+        "formal": "p ∈ restrictTotalDegree m ↔ totalDegree p ≤ m"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "mul_comm",
+      "lean": "Nat.mul_comm",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ (n m : ℕ), n * m = m * n",
+        "plain": "∀ (n m : ℕ), n * m = m * n",
+        "formal": "∀ (n m : ℕ), n * m = m * n"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "mul_le_mul_left",
+      "lean": "Nat.mul_le_mul_left",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {n m : ℕ} (k : ℕ), n ≤ m → k * n ≤ k * m",
+        "plain": "∀ {n m : ℕ} (k : ℕ), n ≤ m → k * n ≤ k * m",
+        "formal": "∀ {n m : ℕ} (k : ℕ), n ≤ m → k * n ≤ k * m"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "ne_of_gt",
+      "lean": "ne_of_gt",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {α : Type u_1} [inst : Preorder α] {a b : α}, b < a → a ≠ b",
+        "plain": "∀ {α : Type u_1} [inst : Preorder α] {a b : α}, b < a → a ≠ b",
+        "formal": "∀ {α : Type u_1} [inst : Preorder α] {a b : α}, b < a → a ≠ b"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "of_comp",
+      "lean": "LinearIndependent.of_comp",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если после переноса в большее пространство набор независим, то он независим и до переноса",
+        "plain": "если образ семейства при линейном отображении линейно независим, то и само семейство линейно независимо",
+        "formal": "LinearIndependent R (f ∘ v) → LinearIndependent R v"
+      },
+      "domains": {
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "prod_eq_one",
+      "lean": "Finset.prod_eq_one",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если все сомножители равны 1, то и произведение равно 1",
+        "plain": "если все сомножители равны 1, то и произведение равно 1",
+        "formal": "(∀ x ∈ s, f x = 1) → ∏_{x ∈ s} f x = 1"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "prod_eq_zero",
+      "lean": "Finset.prod_eq_zero",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если один сомножитель равен 0, то и произведение равно 0",
+        "plain": "если один из сомножителей равен 0, то и произведение равно 0",
+        "formal": "i ∈ s → f i = 0 → ∏_{j ∈ s} f j = 0"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "restrictTotalDegree_le_restrictDegree",
+      "lean": "MvPolynomial.restrictTotalDegree_le_restrictDegree",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если формула не сложная в целом, то и по каждой букве она не сложная",
+        "plain": "если полная степень не больше L, то и степень по каждой переменной не больше L",
+        "formal": "restrictTotalDegree L ≤ restrictDegree L"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "smul_eval",
+      "lean": "MvPolynomial.smul_eval",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (x : σ → R) (p : MvPolynomial σ R) (s : R),\n  (MvPolynomial.eval x) (s • p) = s * (MvPolynomial.eval x) p",
+        "plain": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (x : σ → R) (p : MvPolynomial σ R) (s : R),\n  (MvPolynomial.eval x) (s • p) = s * (MvPolynomial.eval x) p",
+        "formal": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (x : σ → R) (p : MvPolynomial σ R) (s : R),\n  (MvPolynomial.eval x) (s • p) = s * (MvPolynomial.eval x) p"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "sub_sq_comm",
+      "lean": "sub_sq_comm",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {R : Type u} [inst : CommRing R] (a b : R), (a - b) ^ 2 = (b - a) ^ 2",
+        "plain": "∀ {R : Type u} [inst : CommRing R] (a b : R), (a - b) ^ 2 = (b - a) ^ 2",
+        "formal": "∀ {R : Type u} [inst : CommRing R] (a b : R), (a - b) ^ 2 = (b - a) ^ 2"
+      },
+      "domains": {},
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "sum_eq_single",
+      "lean": "Finset.sum_eq_single",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hlin",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {ι : Type u_1} {M : Type u_4} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),\n  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a",
+        "plain": "∀ {ι : Type u_1} {M : Type u_4} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),\n  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a",
+        "formal": "∀ {ι : Type u_1} {M : Type u_4} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),\n  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "hlin"
+      ]
+    },
+    {
+      "id": "sum_le_sum",
+      "lean": "Finset.sum_le_sum",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если каждое слагаемое не больше, то и сумма не больше",
+        "plain": "если каждое слагаемое одной суммы не больше соответствующего слагаемого другой, то и сумма не больше",
+        "formal": "(∀ i ∈ s, f i ≤ g i) → ∑ f ≤ ∑ g"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_C",
+      "lean": "MvPolynomial.totalDegree_C",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (a : R), (MvPolynomial.C a).totalDegree = 0",
+        "plain": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (a : R), (MvPolynomial.C a).totalDegree = 0",
+        "formal": "∀ {R : Type u} {σ : Type u_1} [inst : CommSemiring R] (a : R), (MvPolynomial.C a).totalDegree = 0"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_finsetProd",
+      "lean": "MvPolynomial.totalDegree_finsetProd",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "степень произведения не больше суммы степеней",
+        "plain": "полная степень произведения не больше суммы полных степеней сомножителей",
+        "formal": "totalDegree (∏ f) ≤ ∑ totalDegree (f i)"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_finsetSum_le",
+      "lean": "MvPolynomial.totalDegree_finsetSum_le",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "если каждое слагаемое не сложнее d, то и сумма не сложнее d",
+        "plain": "если полная степень каждого слагаемого не больше d, то и у суммы она не больше d",
+        "formal": "(∀ i, totalDegree (f i) ≤ d) → totalDegree (∑ f) ≤ d"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_mul",
+      "lean": "MvPolynomial.totalDegree_mul",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "степень произведения не больше суммы степеней",
+        "plain": "полная степень произведения не больше суммы степеней множителей",
+        "formal": "totalDegree (a·b) ≤ totalDegree a + totalDegree b"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_pow",
+      "lean": "MvPolynomial.totalDegree_pow",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "степень степени не больше n умножить на степень",
+        "plain": "полная степень aⁿ не больше n·deg a",
+        "formal": "totalDegree (aⁿ) ≤ n · totalDegree a"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "totalDegree_sub",
+      "lean": "MvPolynomial.totalDegree_sub",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "степень разности не больше большей из степеней",
+        "plain": "полная степень разности не больше максимума степеней",
+        "formal": "totalDegree (a − b) ≤ max (totalDegree a) (totalDegree b)"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "zero_le",
+      "lean": "Nat.zero_le",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "hv",
+      "function": "routine",
+      "deps": [],
+      "texts": {
+        "kid": "∀ (n : ℕ), 0 ≤ n",
+        "plain": "∀ (n : ℕ), 0 ≤ n",
+        "formal": "∀ (n : ℕ), 0 ≤ n"
+      },
+      "domains": {},
+      "member_of": [
+        "hv"
+      ]
+    },
+    {
+      "id": "elementary_card_bound",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "goal",
+      "function": "conclude",
+      "deps": [
+        {
+          "id": "d",
+          "kind": "premise"
+        },
+        {
+          "id": "P",
+          "kind": "premise"
+        },
+        {
+          "id": "fintype_card_le_finrank",
+          "kind": "cites"
+        },
+        {
+          "id": "of_comp",
+          "kind": "cites"
+        },
+        {
+          "id": "mem_restrictTotalDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "restrictTotalDegree_le_restrictDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "Point",
+          "kind": "cites"
+        },
+        {
+          "id": "degree_physicalSeparator",
+          "kind": "cites"
+        },
+        {
+          "id": "distances",
+          "kind": "cites"
+        },
+        {
+          "id": "finrank_restrictDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "linearIndependent_physicalSeparator",
+          "kind": "cites"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "cites"
+        },
+        {
+          "id": "V",
+          "kind": "premise"
+        },
+        {
+          "id": "hcard",
+          "kind": "premise"
+        }
+      ],
+      "texts": {
+        "kid": "точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много",
+        "plain": "|P| ≤ (2·D(P) + 1)^d",
+        "formal": "|P| ≤ (2·D(P) + 1)^d"
+      },
+      "domains": {
+        "линейная алгебра": 11,
+        "комбинаторика и подсчёт": 8,
+        "многочлены": 10
+      },
+      "member_of": [
+        "goal"
+      ]
+    }
+  ]
+}

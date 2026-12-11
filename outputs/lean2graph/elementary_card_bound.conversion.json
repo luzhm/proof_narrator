@@ -1,0 +1,50 @@
+{
+  "project_id": "polyiso-synthetic",
+  "sources": [
+    "declaration_dag.full.json",
+    "proofs/OAI_ErdosDistinctDistances_elementary_card_bound.json",
+    "elementary_card_bound.texts.json"
+  ],
+  "heuristic_fields": [
+    "role",
+    "chain",
+    "function",
+    "domains"
+  ],
+  "skipped_external": [
+    "Finset.card",
+    "Finset.prod",
+    "MvPolynomial.restrictDegree"
+  ],
+  "skipped_infra": [
+    "Eq.mpr",
+    "HMul.hMul"
+  ],
+  "skipped_auto": [],
+  "skipped_unnamed": [
+    "MvPolynomial.restrictTotalDegree_le_restrictDegree",
+    "dist_pos"
+  ],
+  "no_proof_graph": [
+    "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+    "OAI.ErdosDistinctDistances.degree_separatorFactor",
+    "OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+    "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+    "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+    "OAI.ErdosDistinctDistances.mem_distances",
+    "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+    "OAI.ErdosDistinctDistances.distance_pos",
+    "OAI.ErdosDistinctDistances.finrank_restrictDegree"
+  ],
+  "partial_steps": [],
+  "lean_only_texts": [],
+  "warnings": [],
+  "stats": {
+    "узлов": 19,
+    "из DAG": 14,
+    "шагов из proof-графа": 4,
+    "линий": 5,
+    "без человеческого текста": 0,
+    "отброшено (автоматика/инфраструктура/неназванное)": 4
+  }
+}

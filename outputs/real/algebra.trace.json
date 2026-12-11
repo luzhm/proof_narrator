@@ -1,0 +1,689 @@
+{
+  "audience": "algebra",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 62,
+      "изложено явно": 35,
+      "свёрнуто": 27,
+      "предложений": 42
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 0.47,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0
+      }
+    },
+    {
+      "chunk": "hv",
+      "familiarity": 0.8,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.14,
+        "комбинаторика и подсчёт": 0.12
+      }
+    },
+    {
+      "chunk": "hlin",
+      "familiarity": 0.51,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.16,
+        "комбинаторика и подсчёт": 0.22
+      }
+    },
+    {
+      "chunk": "finrank_restrictDegree",
+      "familiarity": 0.73,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.32,
+        "комбинаторика и подсчёт": 0.36
+      }
+    },
+    {
+      "chunk": "goal",
+      "familiarity": 0.88,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.32,
+        "комбинаторика и подсчёт": 0.57
+      }
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 0.47,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.28,
+        "комбинаторика и подсчёт": 0.25,
+        "многочлены": 0.47
+      },
+      "introduced": [
+        "d",
+        "P",
+        "Point",
+        "distances",
+        "complexPoint",
+        "squaredDistancePolynomial",
+        "separatorFactor",
+        "physicalSeparator"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "hv",
+      "title": "Первая линия: оценка степени, разделители лежат в V",
+      "familiarity": 0.8,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.14,
+        "комбинаторика и подсчёт": 0.12
+      },
+      "profile": {
+        "многочлены": 0.77,
+        "комбинаторика и подсчёт": 0.19,
+        "геометрия и расстояния": 0.04
+      },
+      "introduced": [
+        "degree_separatorFactor",
+        "degree_physicalSeparator",
+        "V",
+        "hv"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "hlin",
+      "title": "Вторая линия: значения разделителей и линейная независимость",
+      "familiarity": 0.51,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.16,
+        "комбинаторика и подсчёт": 0.22
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 0.28,
+        "геометрия и расстояния": 0.32,
+        "многочлены": 0.36,
+        "линейная алгебра": 0.04
+      },
+      "introduced": [
+        "v",
+        "eval_squaredDistancePolynomial",
+        "eval_physicalSeparator_self",
+        "eval_physicalSeparator_ne",
+        "linearIndependent_physicalSeparator",
+        "hlin"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "finrank_restrictDegree",
+      "title": "Третья линия: размерность V",
+      "familiarity": 0.73,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.32,
+        "комбинаторика и подсчёт": 0.36
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 0.42,
+        "линейная алгебра": 0.25,
+        "многочлены": 0.33
+      },
+      "introduced": [
+        "hcard",
+        "finrank_restrictDegree"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "goal",
+      "title": "Сборка",
+      "familiarity": 0.88,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "геометрия и расстояния": 0.32,
+        "комбинаторика и подсчёт": 0.57
+      },
+      "profile": {
+        "линейная алгебра": 0.38,
+        "комбинаторика и подсчёт": 0.28,
+        "многочлены": 0.34
+      },
+      "introduced": [
+        "elementary_card_bound"
+      ],
+      "relies_on_earlier": [
+        "degree_physicalSeparator",
+        "finrank_restrictDegree",
+        "linearIndependent_physicalSeparator"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Докажем, что |P| ≤ (2·D(P) + 1)^d.",
+      "function": "announce",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Постановка и конструкция.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Пусть d — размерность пространства.",
+      "function": "object",
+      "nodes": [
+        "d"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Пусть P — конечное множество точек в d-мерном евклидовом пространстве.",
+      "function": "object",
+      "nodes": [
+        "P"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Введём обозначение: Point d — точки d-мерного евклидова пространства.",
+      "function": "define",
+      "nodes": [
+        "Point"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: D(P) — число различных расстояний между различными точками P.",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Введём обозначение: complexPoint q — координаты точки q как комплексные числа: так q можно подставлять в многочлены над ℂ.",
+      "function": "define",
+      "nodes": [
+        "complexPoint"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p.",
+      "function": "define",
+      "nodes": [
+        "squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Определим конструкцию: множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p.",
+      "function": "construct",
+      "nodes": [
+        "separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Введём вспомогательный объект: разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P).",
+      "function": "construct",
+      "nodes": [
+        "physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Первая линия: оценка степени, разделители лежат в V.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Известно, что полная степень разности не больше максимума степеней.",
+      "function": "cite",
+      "nodes": [
+        "totalDegree_sub"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что степень f_p не больше 2 (лемма 1).",
+      "function": "known",
+      "nodes": [
+        "degree_squaredDistancePolynomial"
+      ],
+      "collapsed": [
+        "mul_le_mul_left",
+        "totalDegree_finsetSum_le",
+        "totalDegree_pow"
+      ],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Используем стандартный факт: полная степень произведения не больше суммы степеней множителей.",
+      "function": "cite",
+      "nodes": [
+        "totalDegree_mul"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Следовательно, степень каждого множителя G_{p,r} не больше 2 (лемма 2, из утверждения 1).",
+      "function": "bound",
+      "nodes": [
+        "degree_separatorFactor"
+      ],
+      "collapsed": [
+        "max_eq_left",
+        "totalDegree_C",
+        "zero_le"
+      ],
+      "kind": "content",
+      "chain": "hv",
+      "refs": [
+        "degree_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Известно, что если каждое слагаемое одной суммы не больше соответствующего слагаемого другой, то и сумма не больше.",
+      "function": "cite",
+      "nodes": [
+        "sum_le_sum"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Используем стандартный факт: полная степень произведения не больше суммы полных степеней сомножителей.",
+      "function": "cite",
+      "nodes": [
+        "totalDegree_finsetProd"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Получаем оценку: степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2 (лемма 3, из утверждения 2).",
+      "function": "bound",
+      "nodes": [
+        "degree_physicalSeparator"
+      ],
+      "collapsed": [
+        "mul_comm"
+      ],
+      "kind": "content",
+      "chain": "hv",
+      "refs": [
+        "degree_separatorFactor"
+      ]
+    },
+    {
+      "text": "Введём обозначение: V — пространство многочленов, у которых степень по каждой переменной не больше 2·D(P).",
+      "function": "define",
+      "nodes": [
+        "V"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Известно, что многочлен лежит в restrictTotalDegree m тогда и только тогда, когда его полная степень не больше m.",
+      "function": "cite",
+      "nodes": [
+        "mem_restrictTotalDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Используем стандартный факт: если полная степень не больше L, то и степень по каждой переменной не больше L.",
+      "function": "cite",
+      "nodes": [
+        "restrictTotalDegree_le_restrictDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Поэтому каждый F_p лежит в V: его полная степень не больше 2·D(P), а значит, и степень по каждой переменной.",
+      "function": "step",
+      "nodes": [
+        "hv"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hv",
+      "refs": []
+    },
+    {
+      "text": "Вторая линия: значения разделителей и линейная независимость.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Обозначим: v — семейство (F_p)_{p ∈ P}, рассматриваемое как набор векторов пространства V.",
+      "function": "define",
+      "nodes": [
+        "v"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P (лемма 4).",
+      "function": "known",
+      "nodes": [
+        "mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Легко проверить, что каждое расстояние r из distances(P) положительно (лемма 5, из утверждения 4).",
+      "function": "known",
+      "nodes": [
+        "distance_pos"
+      ],
+      "collapsed": [
+        "dist_pos"
+      ],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Напомним, что complexPoint q — координаты точки q как комплексные числа: так q можно подставлять в многочлены над ℂ.",
+      "function": "recall",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "recall",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Вычислим значения: f_p(q) = dist(p, q)² (лемма 6).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_squaredDistancePolynomial"
+      ],
+      "collapsed": [
+        "dist_sq_eq",
+        "eval_C",
+        "eval_X",
+        "map_pow",
+        "map_sub",
+        "map_sum",
+        "sub_sq_comm"
+      ],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Известно, что если все сомножители равны 1, то и произведение равно 1.",
+      "function": "cite",
+      "nodes": [
+        "prod_eq_one"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Вычислим значения: F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0) (лемма 7, из утверждений 5 и 6).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_self"
+      ],
+      "collapsed": [
+        "map_prod",
+        "ne_of_gt"
+      ],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": [
+        "distance_pos",
+        "eval_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Используем стандартный факт: если один из сомножителей равен 0, то и произведение равно 0.",
+      "function": "cite",
+      "nodes": [
+        "prod_eq_zero"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Вычислим значения: F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль (лемма 8, из утверждений 6 и 4).",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_ne"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": [
+        "eval_squaredDistancePolynomial",
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Ключевое свойство: семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю (лемма 9, из утверждений 8 и 7).",
+      "function": "property",
+      "nodes": [
+        "linearIndependent_physicalSeparator"
+      ],
+      "collapsed": [
+        "Subtype.ext",
+        "linearIndependent_iff'",
+        "map_zero",
+        "smul_eval",
+        "sum_eq_single"
+      ],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Известно, что если образ семейства при линейном отображении линейно независим, то и само семейство линейно независимо.",
+      "function": "cite",
+      "nodes": [
+        "of_comp"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Следовательно, семейство v линейно независимо в V.",
+      "function": "step",
+      "nodes": [
+        "hlin"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hlin",
+      "refs": []
+    },
+    {
+      "text": "Третья линия: размерность V.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Используем стандартный факт: линейно независимых векторов не больше, чем размерность пространства.",
+      "function": "cite",
+      "nodes": [
+        "fintype_card_le_finrank"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Отсюда |P| ≤ dim V: линейно независимых векторов не больше размерности.",
+      "function": "step",
+      "nodes": [
+        "hcard"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Известно, что размерность пространства равна числу элементов его базиса.",
+      "function": "cite",
+      "nodes": [
+        "finrank_eq_card_basis"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Заметим, что многочлены от d переменных со степенью не больше L по каждой переменной образуют пространство размерности (L + 1)^d (лемма 10).",
+      "function": "property",
+      "nodes": [
+        "finrank_restrictDegree"
+      ],
+      "collapsed": [
+        "Finsupp.ext",
+        "card_congr",
+        "ext",
+        "funext",
+        "lt_succ_iff"
+      ],
+      "kind": "content",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Сборка.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Итак, |P| ≤ (2·D(P) + 1)^d (теорема 11, из утверждений 3, 10 и 9).",
+      "function": "conclude",
+      "nodes": [
+        "elementary_card_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "goal",
+      "refs": [
+        "degree_physicalSeparator",
+        "finrank_restrictDegree",
+        "linearIndependent_physicalSeparator"
+      ]
+    }
+  ]
+}

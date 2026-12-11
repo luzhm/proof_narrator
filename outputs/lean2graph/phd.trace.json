@@ -1,0 +1,411 @@
+{
+  "audience": "phd",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 19,
+      "изложено явно": 19,
+      "свёрнуто": 0,
+      "предложений": 20
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "hli",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "finrank_restrictDegree",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "hmem",
+      "familiarity": 0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "goal",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 1.0
+      },
+      "introduced": [
+        "d",
+        "P",
+        "distances",
+        "squaredDistancePolynomial",
+        "separatorFactor",
+        "physicalSeparator"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "hli",
+      "title": "Вторая линия: значения разделителей и линейная независимость",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 1.0
+      },
+      "introduced": [
+        "eval_physicalSeparator_self",
+        "eval_physicalSeparator_ne",
+        "linearIndependent_physicalSeparator",
+        "hli"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "finrank_restrictDegree",
+      "title": "Третья линия: размерность V",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "многочлены": 1.0
+      },
+      "introduced": [
+        "finrank_restrictDegree"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "hmem",
+      "title": "Первая линия: оценка степени, разделители лежат в V",
+      "familiarity": 0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {},
+      "introduced": [
+        "degree_physicalSeparator",
+        "hmem"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "goal",
+      "title": "Сборка",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "линейная алгебра": 0.67,
+        "многочлены": 0.33
+      },
+      "introduced": [
+        "elementary_card_bound"
+      ],
+      "relies_on_earlier": [
+        "finrank_restrictDegree"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Утверждение: |P| ≤ (2·D(P) + 1)^d.",
+      "function": "announce",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Пусть d ∈ ℕ.",
+      "function": "object",
+      "nodes": [
+        "d"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Пусть P ⊆ ℝ^d — конечное множество, |P| — его мощность.",
+      "function": "object",
+      "nodes": [
+        "P"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Положим D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q} (`distances`).",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Положим f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d] (`squaredDistancePolynomial`).",
+      "function": "define",
+      "nodes": [
+        "squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Определим G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r (`separatorFactor`).",
+      "function": "construct",
+      "nodes": [
+        "separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Определим F_p = ∏_{r ∈ distances P} G_{p,r} (`physicalSeparator`).",
+      "function": "construct",
+      "nodes": [
+        "physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, r ∈ distances P ⇒ r > 0 (`distance_pos`) [Лемма 1].",
+      "function": "known",
+      "nodes": [
+        "distance_pos"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": []
+    },
+    {
+      "text": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0) (`eval_physicalSeparator_self`) [Лемма 2; использует 1].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_self"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": [
+        "distance_pos"
+      ]
+    },
+    {
+      "text": "Стандартно, r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r (`mem_distances`) [Лемма 3].",
+      "function": "known",
+      "nodes": [
+        "mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": []
+    },
+    {
+      "text": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P (`eval_physicalSeparator_ne`) [Лемма 4; использует 3].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_ne"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Имеем: семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная) (`linearIndependent_physicalSeparator`) [Лемма 5; использует 4 и 2].",
+      "function": "property",
+      "nodes": [
+        "linearIndependent_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Тогда hli : LinearIndependent ℂ (F_p)_{p ∈ P}.",
+      "function": "step",
+      "nodes": [
+        "hli"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hli",
+      "refs": []
+    },
+    {
+      "text": "Имеем: finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1)^d (`finrank_restrictDegree`) [Лемма 6].",
+      "function": "property",
+      "nodes": [
+        "finrank_restrictDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "finrank_restrictDegree",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, totalDegree f_p ≤ 2 (`degree_squaredDistancePolynomial`) [Лемма 7].",
+      "function": "known",
+      "nodes": [
+        "degree_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hmem",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, totalDegree G_{p,r} ≤ 2 (`degree_separatorFactor`) [Лемма 8; использует 7].",
+      "function": "known",
+      "nodes": [
+        "degree_separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hmem",
+      "refs": [
+        "degree_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Следовательно, totalDegree F_p ≤ 2·D(P) (`degree_physicalSeparator`) [Лемма 9; использует 8].",
+      "function": "bound",
+      "nodes": [
+        "degree_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hmem",
+      "refs": [
+        "degree_separatorFactor"
+      ]
+    },
+    {
+      "text": "Тогда F_p ∈ V := restrictDegree (Fin d) ℂ (2·D(P)) для всех p ∈ P (ограничение степени по каждой переменной).",
+      "function": "step",
+      "nodes": [
+        "hmem"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "hmem",
+      "refs": []
+    },
+    {
+      "text": "По `LinearIndependent.fintype_card_le_finrank`: |ι| ≤ finrank V для линейно независимого семейства ι → V.",
+      "function": "cite",
+      "nodes": [
+        "fintype_card_le_finrank"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Следовательно, |P| ≤ (2·D(P) + 1)^d [Теорема 10; использует 6]. ∎",
+      "function": "conclude",
+      "nodes": [
+        "elementary_card_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "goal",
+      "refs": [
+        "finrank_restrictDegree"
+      ]
+    }
+  ]
+}

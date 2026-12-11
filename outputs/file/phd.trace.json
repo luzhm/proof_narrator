@@ -1,0 +1,636 @@
+{
+  "audience": "phd",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 34,
+      "изложено явно": 34,
+      "свёрнуто": 0,
+      "предложений": 35
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "familiarity": 1.0,
+      "known_domains": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      }
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.55,
+        "комбинаторика и подсчёт": 0.45
+      },
+      "introduced": [
+        "Point",
+        "distances"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:coe_distances",
+      "title": "Основные свойства множества расстояний",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.73,
+        "комбинаторика и подсчёт": 0.27
+      },
+      "introduced": [
+        "zero_not_mem_distances",
+        "coe_distances",
+        "distances_mono"
+      ],
+      "relies_on_earlier": [
+        "mem_distances"
+      ]
+    },
+    {
+      "chunk": "chunk:eval_physicalSeparator",
+      "title": "Многочлены-разделители и оценка числа точек",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.14,
+        "комбинаторика и подсчёт": 0.31,
+        "многочлены": 0.48,
+        "линейная алгебра": 0.06
+      },
+      "introduced": [
+        "complexPoint",
+        "squaredDistancePolynomial",
+        "eval_squaredDistancePolynomial",
+        "separatorFactor",
+        "physicalSeparator",
+        "eval_physicalSeparator_self",
+        "degree_physicalSeparator",
+        "eval_physicalSeparator_ne",
+        "linearIndependent_physicalSeparator",
+        "isolationPolynomials",
+        "degree_isolationPolynomials",
+        "finrank_restrictDegree",
+        "elementary_card_bound",
+        "eval_physicalSeparator",
+        "isolation_zero_iff"
+      ],
+      "relies_on_earlier": [
+        "distance_pos",
+        "mem_distances"
+      ]
+    },
+    {
+      "chunk": "chunk:equalLengthPairs_lower_bound_real",
+      "title": "Пары отрезков одинаковой длины",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "геометрия и расстояния": 0.27,
+        "комбинаторика и подсчёт": 0.73
+      },
+      "introduced": [
+        "lengthFiber",
+        "sum_lengthFiber_card",
+        "equalLengthPairs",
+        "equalLengthPairs_card",
+        "equalLengthPairs_lower_bound",
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "chunk:failure_gives_regime",
+      "title": "Асимптотика: когда оценка D(P) ≥ c·|P|^{2/d} не выполняется",
+      "familiarity": 1.0,
+      "known_domains_before": {
+        "многочлены": 1.0,
+        "линейная алгебра": 1.0,
+        "анализ и пределы": 1.0,
+        "геометрия и расстояния": 1.0,
+        "комбинаторика и подсчёт": 1.0
+      },
+      "profile": {
+        "комбинаторика и подсчёт": 0.19,
+        "геометрия и расстояния": 0.4,
+        "анализ и пределы": 0.38,
+        "линейная алгебра": 0.03
+      },
+      "introduced": [
+        "distances_nonempty",
+        "one_le_card_distances",
+        "failure_gives_regime",
+        "regime_precludes_bound"
+      ],
+      "relies_on_earlier": [
+        "mem_distances"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Результаты файла по разделам.",
+      "function": "announce_many",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "",
+      "refs": []
+    },
+    {
+      "text": "Положим Point d — точка евклидова пространства ℝ^d (`ErdosDistinctDistances.Point`).",
+      "function": "define",
+      "nodes": [
+        "Point"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Положим D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q} (`ErdosDistinctDistances.distances`).",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r (`ErdosDistinctDistances.mem_distances`) [Лемма 1].",
+      "function": "known",
+      "nodes": [
+        "mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, r ∈ distances P ⇒ r > 0 (`ErdosDistinctDistances.distance_pos`) [Лемма 2; использует 1].",
+      "function": "known",
+      "nodes": [
+        "distance_pos"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Имеем: 0 ∉ distances P (`ErdosDistinctDistances.zero_not_mem_distances`) [Теорема 3; использует 2].",
+      "function": "property",
+      "nodes": [
+        "zero_not_mem_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "distance_pos"
+      ]
+    },
+    {
+      "text": "Имеем: ↑(distances P) = {r | ∃ p ∈ P, ∃ q ∈ P, p ≠ q ∧ ‖p − q‖ = r} (`ErdosDistinctDistances.coe_distances`) [Теорема 4].",
+      "function": "property",
+      "nodes": [
+        "coe_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": []
+    },
+    {
+      "text": "Имеем: P ⊆ Q → distances P ⊆ distances Q (`ErdosDistinctDistances.distances_mono`) [Теорема 5; использует 1].",
+      "function": "property",
+      "nodes": [
+        "distances_mono"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:coe_distances",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Положим complexPoint q : Fin d → ℂ — координаты q, вложенные в ℂ^d (`ErdosDistinctDistances.complexPoint`).",
+      "function": "define",
+      "nodes": [
+        "complexPoint"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Положим f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d] (`ErdosDistinctDistances.squaredDistancePolynomial`).",
+      "function": "define",
+      "nodes": [
+        "squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "eval (complexPoint q) f_p = dist(p, q)² (`ErdosDistinctDistances.eval_squaredDistancePolynomial`) [Лемма 6].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Стандартно, totalDegree f_p ≤ 2 (`ErdosDistinctDistances.degree_squaredDistancePolynomial`) [Лемма 7].",
+      "function": "known",
+      "nodes": [
+        "degree_squaredDistancePolynomial"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Определим G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r (`ErdosDistinctDistances.separatorFactor`).",
+      "function": "construct",
+      "nodes": [
+        "separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Определим F_p = ∏_{r ∈ distances P} G_{p,r} (`ErdosDistinctDistances.physicalSeparator`).",
+      "function": "construct",
+      "nodes": [
+        "physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0) (`ErdosDistinctDistances.eval_physicalSeparator_self`) [Лемма 8; использует 2 и 6].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_self"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "distance_pos",
+        "eval_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Стандартно, totalDegree G_{p,r} ≤ 2 (`ErdosDistinctDistances.degree_separatorFactor`) [Лемма 9; использует 7].",
+      "function": "known",
+      "nodes": [
+        "degree_separatorFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_squaredDistancePolynomial"
+      ]
+    },
+    {
+      "text": "Тогда totalDegree F_p ≤ 2·D(P) (`ErdosDistinctDistances.degree_physicalSeparator`) [Лемма 10; использует 9].",
+      "function": "bound",
+      "nodes": [
+        "degree_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_separatorFactor"
+      ]
+    },
+    {
+      "text": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P (`ErdosDistinctDistances.eval_physicalSeparator_ne`) [Лемма 11; использует 6 и 1].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator_ne"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_squaredDistancePolynomial",
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Имеем: семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная) (`ErdosDistinctDistances.linearIndependent_physicalSeparator`) [Лемма 12; использует 11 и 8].",
+      "function": "property",
+      "nodes": [
+        "linearIndependent_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Определим isolationPolynomials P : Finset ℂ[X_1, …, X_d], построенный из F_p (`ErdosDistinctDistances.isolationPolynomials`).",
+      "function": "construct",
+      "nodes": [
+        "isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Отсюда f ∈ isolationPolynomials P → totalDegree f ≤ 2·D(P) + 1 (`ErdosDistinctDistances.degree_isolationPolynomials`) [Теорема 13; использует 10].",
+      "function": "bound",
+      "nodes": [
+        "degree_isolationPolynomials"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator"
+      ]
+    },
+    {
+      "text": "Имеем: finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1)^d (`ErdosDistinctDistances.finrank_restrictDegree`) [Лемма 14].",
+      "function": "property",
+      "nodes": [
+        "finrank_restrictDegree"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": []
+    },
+    {
+      "text": "Тогда |P| ≤ (2·D(P) + 1)^d (`ErdosDistinctDistances.elementary_card_bound`) [Теорема 15; использует 10, 14 и 12].",
+      "function": "bound",
+      "nodes": [
+        "elementary_card_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "degree_physicalSeparator",
+        "finrank_restrictDegree",
+        "linearIndependent_physicalSeparator"
+      ]
+    },
+    {
+      "text": "p, q ∈ P → F_p(q) = if p = q then 1 else 0 (`ErdosDistinctDistances.eval_physicalSeparator`) [Теорема 16; использует 11 и 8].",
+      "function": "evaluate",
+      "nodes": [
+        "eval_physicalSeparator"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "(∀ f ∈ isolationPolynomials P, f(z) = 0) ↔ ∃ p ∈ P, z = p (`ErdosDistinctDistances.isolation_zero_iff`) [Теорема 17; использует 11 и 8].",
+      "function": "evaluate",
+      "nodes": [
+        "isolation_zero_iff"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:eval_physicalSeparator",
+      "refs": [
+        "eval_physicalSeparator_ne",
+        "eval_physicalSeparator_self"
+      ]
+    },
+    {
+      "text": "Положим lengthFiber S r = {(p, q) ∈ S | ‖p − q‖ = r} (`ErdosDistinctDistances.lengthFiber`).",
+      "function": "define",
+      "nodes": [
+        "lengthFiber"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Имеем: S ⊆ P.offDiag → Σ_{r ∈ distances P} |lengthFiber S r| = |S| (`ErdosDistinctDistances.sum_lengthFiber_card`) [Лемма 18].",
+      "function": "property",
+      "nodes": [
+        "sum_lengthFiber_card"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Положим equalLengthPairs S ⊆ S × S — пары с равными длинами (`ErdosDistinctDistances.equalLengthPairs`).",
+      "function": "define",
+      "nodes": [
+        "equalLengthPairs"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Имеем: S ⊆ P.offDiag → |equalLengthPairs S| = Σ_{r ∈ distances P} |lengthFiber S r|² (`ErdosDistinctDistances.equalLengthPairs_card`) [Лемма 19].",
+      "function": "property",
+      "nodes": [
+        "equalLengthPairs_card"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": []
+    },
+    {
+      "text": "Следовательно, S ⊆ P.offDiag → |S|² ≤ D(P) · |equalLengthPairs S| (`ErdosDistinctDistances.equalLengthPairs_lower_bound`) [Лемма 20; использует 19 и 18].",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": [
+        "equalLengthPairs_card",
+        "sum_lengthFiber_card"
+      ]
+    },
+    {
+      "text": "Отсюда S ⊆ P.offDiag → |S|² / (1 + D(P)) ≤ |equalLengthPairs S| (в ℝ) (`ErdosDistinctDistances.equalLengthPairs_lower_bound_real`) [Теорема 21; использует 20].",
+      "function": "bound",
+      "nodes": [
+        "equalLengthPairs_lower_bound_real"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:equalLengthPairs_lower_bound_real",
+      "refs": [
+        "equalLengthPairs_lower_bound"
+      ]
+    },
+    {
+      "text": "Имеем: 2 ≤ |P| → (distances P).Nonempty (`ErdosDistinctDistances.distances_nonempty`) [Лемма 22; использует 1].",
+      "function": "property",
+      "nodes": [
+        "distances_nonempty"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "mem_distances"
+      ]
+    },
+    {
+      "text": "Тогда 2 ≤ |P| → 1 ≤ D(P) (`ErdosDistinctDistances.one_le_card_distances`) [Лемма 23; использует 22].",
+      "function": "bound",
+      "nodes": [
+        "one_le_card_distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "distances_nonempty"
+      ]
+    },
+    {
+      "text": "Следовательно, d ≥ 3 ∧ ¬∃ c > 0, ∀ P, |P| ≥ 2 → c·|P|^{2/d} ≤ D(P) ⇒ ∃ (P_k), |P_k| ≥ 2, |P_k| → ∞, (1 + D(P_k)) / |P_k|^{2/d} → 0 (`ErdosDistinctDistances.failure_gives_regime`) [Теорема 24; использует 23].",
+      "function": "bound",
+      "nodes": [
+        "failure_gives_regime"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": [
+        "one_le_card_distances"
+      ]
+    },
+    {
+      "text": "Тогда (∀ k, |P_k| ≥ 2) ∧ (1 + D(P_k)) / |P_k|^{2/d} → 0 ⇒ ¬∃ c > 0, ∀ Q, |Q| ≥ 2 → c·|Q|^{2/d} ≤ D(Q) (`ErdosDistinctDistances.regime_precludes_bound`) [Теорема 25].",
+      "function": "bound",
+      "nodes": [
+        "regime_precludes_bound"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "chunk:failure_gives_regime",
+      "refs": []
+    }
+  ]
+}

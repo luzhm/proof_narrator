@@ -1,0 +1,515 @@
+{
+  "theorem": "OAI.ErdosDistinctDistances.elementary_card_bound",
+  "goals": [
+    "elementary_card_bound"
+  ],
+  "source": "lean2graph: polyiso-synthetic",
+  "chains": [
+    {
+      "id": "setup",
+      "titles": {
+        "kid": "Сначала разберёмся, с чем работаем",
+        "plain": "Постановка и конструкция",
+        "formal": "Конструкция"
+      }
+    },
+    {
+      "id": "hmem",
+      "titles": {
+        "kid": "Первая линия: разделители не слишком сложны",
+        "plain": "Первая линия: оценка степени, разделители лежат в V",
+        "formal": "Оценка степени"
+      }
+    },
+    {
+      "id": "hli",
+      "titles": {
+        "kid": "Вторая линия: какие значения принимают разделители",
+        "plain": "Вторая линия: значения разделителей и линейная независимость",
+        "formal": "Линейная независимость"
+      }
+    },
+    {
+      "id": "finrank_restrictDegree",
+      "titles": {
+        "kid": "Третья линия: сколько места в пространстве V",
+        "plain": "Третья линия: размерность V",
+        "formal": "Размерность"
+      }
+    },
+    {
+      "id": "goal",
+      "titles": {
+        "kid": "Собираем всё вместе",
+        "plain": "Сборка",
+        "formal": "Завершение"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "d",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / d",
+      "kind": "object",
+      "role": "main",
+      "chain": "setup",
+      "function": "object",
+      "deps": [],
+      "texts": {
+        "kid": "размерность пространства равна d: это может быть плоскость, обычное пространство или ещё больше измерений",
+        "plain": "d — размерность пространства",
+        "formal": "d ∈ ℕ"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "P",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / P",
+      "kind": "object",
+      "role": "main",
+      "chain": "setup",
+      "function": "object",
+      "deps": [],
+      "texts": {
+        "kid": "у нас есть несколько точек P в пространстве",
+        "plain": "P — конечное множество точек в d-мерном евклидовом пространстве",
+        "formal": "P ⊆ ℝ^d — конечное множество, |P| — его мощность"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "distances",
+      "lean": "OAI.ErdosDistinctDistances.distances",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [],
+      "texts": {
+        "kid": "D(P) — сколько разных длин отрезков встречается между точками",
+        "plain": "D(P) — число различных расстояний между различными точками P",
+        "formal": "D(P) = |distances P|, где distances P = {dist(p, q) : p, q ∈ P, p ≠ q}"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "distance_pos",
+      "lean": "OAI.ErdosDistinctDistances.distance_pos",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hli",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "все эти длины больше нуля",
+        "plain": "каждое расстояние r из distances(P) положительно",
+        "formal": "r ∈ distances P ⇒ r > 0"
+      },
+      "domains": {
+        "геометрия и расстояния": 1
+      },
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "mem_distances",
+      "lean": "OAI.ErdosDistinctDistances.mem_distances",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hli",
+      "function": "property",
+      "deps": [
+        {
+          "id": "distances",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждая длина из списка — это расстояние между какими-то двумя нашими точками",
+        "plain": "r лежит в distances(P) тогда и только тогда, когда r = dist(p, q) для различных p, q ∈ P",
+        "formal": "r ∈ distances P ↔ ∃ p q ∈ P, p ≠ q ∧ dist p q = r"
+      },
+      "domains": {},
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.squaredDistancePolynomial",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "define",
+      "deps": [],
+      "texts": {
+        "kid": "для точки p есть формула, которая считает квадрат расстояния до p",
+        "plain": "для точки p многочлен f_p(X) = Σ (X_i − p_i)² равен квадрату расстояния от X до p",
+        "formal": "f_p(X) = Σ_i (X_i − p_i)² ∈ ℂ[X_1, …, X_d]"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.separatorFactor",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё",
+        "plain": "множитель G_{p,r}(X) = (f_p(X) − r²)·(−r²)⁻¹ равен 1 в точке p и 0 на сфере радиуса r вокруг p",
+        "formal": "G_{p,r}(X) = (f_p(X) − r²)(−r²)⁻¹; при r ≠ 0 имеем G_{p,r}(p) = 1 и G_{p,r} = 0 на сфере радиуса r"
+      },
+      "domains": {},
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.physicalSeparator",
+      "kind": "definition",
+      "role": "main",
+      "chain": "setup",
+      "function": "construct",
+      "deps": [
+        {
+          "id": "distances",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p",
+        "plain": "разделитель F_p — произведение множителей G_{p,r} по всем r из distances(P)",
+        "formal": "F_p = ∏_{r ∈ distances P} G_{p,r}"
+      },
+      "domains": {
+        "комбинаторика и подсчёт": 1
+      },
+      "member_of": [
+        "setup"
+      ]
+    },
+    {
+      "id": "degree_squaredDistancePolynomial",
+      "lean": "OAI.ErdosDistinctDistances.degree_squaredDistancePolynomial",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hmem",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "squaredDistancePolynomial",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "формула для квадрата расстояния простая: в ней только квадраты",
+        "plain": "степень f_p не больше 2",
+        "formal": "totalDegree f_p ≤ 2"
+      },
+      "domains": {},
+      "member_of": [
+        "hmem"
+      ]
+    },
+    {
+      "id": "degree_separatorFactor",
+      "lean": "OAI.ErdosDistinctDistances.degree_separatorFactor",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hmem",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "degree_squaredDistancePolynomial",
+          "kind": "uses"
+        },
+        {
+          "id": "separatorFactor",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "каждый множитель тоже не сложнее квадрата",
+        "plain": "степень каждого множителя G_{p,r} не больше 2",
+        "formal": "totalDegree G_{p,r} ≤ 2"
+      },
+      "domains": {},
+      "member_of": [
+        "hmem"
+      ]
+    },
+    {
+      "id": "degree_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.degree_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hmem",
+      "function": "bound",
+      "deps": [
+        {
+          "id": "degree_separatorFactor",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "сложность разделителя зависит только от числа разных длин, а не от числа точек",
+        "plain": "степень F_p не больше 2·D(P): это D(P) множителей степени не выше 2",
+        "formal": "totalDegree F_p ≤ 2·D(P)"
+      },
+      "domains": {},
+      "member_of": [
+        "hmem"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_self",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_self",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hli",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "distance_pos",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в своей точке p разделитель равен 1",
+        "plain": "F_p(p) = 1, так как каждый множитель в p равен 1 (здесь нужно r ≠ 0)",
+        "formal": "F_p(p) = 1 (каждый множитель равен 1, поскольку r > 0)"
+      },
+      "domains": {},
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "eval_physicalSeparator_ne",
+      "lean": "OAI.ErdosDistinctDistances.eval_physicalSeparator_ne",
+      "kind": "lemma",
+      "role": "aux",
+      "chain": "hli",
+      "function": "evaluate",
+      "deps": [
+        {
+          "id": "mem_distances",
+          "kind": "uses"
+        },
+        {
+          "id": "physicalSeparator",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "в любой другой точке разделитель равен 0",
+        "plain": "F_p(q) = 0 для q ∈ P, q ≠ p: множитель с r = dist(p, q) обращается в ноль",
+        "formal": "q ∈ P, q ≠ p ⇒ F_p(q) = 0, так как dist(p, q) ∈ distances P"
+      },
+      "domains": {},
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "linearIndependent_physicalSeparator",
+      "lean": "OAI.ErdosDistinctDistances.linearIndependent_physicalSeparator",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "hli",
+      "function": "property",
+      "deps": [
+        {
+          "id": "eval_physicalSeparator_ne",
+          "kind": "uses"
+        },
+        {
+          "id": "eval_physicalSeparator_self",
+          "kind": "uses"
+        }
+      ],
+      "texts": {
+        "kid": "ни один разделитель нельзя собрать из других",
+        "plain": "семейство (F_p) линейно независимо: подставив точку p в линейную комбинацию, получаем, что коэффициент при F_p равен нулю",
+        "formal": "семейство (F_p)_{p ∈ P} линейно независимо над ℂ (матрица значений F_p(q) единичная)"
+      },
+      "domains": {},
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "finrank_restrictDegree",
+      "lean": "OAI.ErdosDistinctDistances.finrank_restrictDegree",
+      "kind": "lemma",
+      "role": "main",
+      "chain": "finrank_restrictDegree",
+      "function": "property",
+      "deps": [],
+      "texts": {
+        "kid": "формул от d букв, где каждая буква стоит в степени не выше L, ровно (L + 1)^d «независимых направлений»",
+        "plain": "многочлены от d переменных со степенью не больше L по каждой переменной образуют пространство размерности (L + 1)^d",
+        "formal": "finrank ℂ (restrictDegree (Fin d) ℂ L) = (L + 1)^d"
+      },
+      "domains": {
+        "многочлены": 1
+      },
+      "member_of": [
+        "finrank_restrictDegree"
+      ]
+    },
+    {
+      "id": "hmem",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / hmem",
+      "kind": "step",
+      "role": "main",
+      "chain": "hmem",
+      "function": "step",
+      "deps": [
+        {
+          "id": "degree_physicalSeparator",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "все наши разделители помещаются в «пространство» V — это формулы, где каждая буква стоит в степени не выше 2·D(P)",
+        "plain": "каждый F_p лежит в пространстве V многочленов, у которых степень по каждой переменной не больше 2·D(P)",
+        "formal": "F_p ∈ V := restrictDegree (Fin d) ℂ (2·D(P)) для всех p ∈ P (ограничение степени по каждой переменной)"
+      },
+      "domains": {},
+      "member_of": [
+        "hmem"
+      ]
+    },
+    {
+      "id": "hli",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound / hli",
+      "kind": "step",
+      "role": "main",
+      "chain": "hli",
+      "function": "step",
+      "deps": [
+        {
+          "id": "linearIndependent_physicalSeparator",
+          "kind": "cites"
+        }
+      ],
+      "texts": {
+        "kid": "наши разделители независимы",
+        "plain": "семейство (F_p)_{p ∈ P} из нашего доказательства линейно независимо",
+        "formal": "hli : LinearIndependent ℂ (F_p)_{p ∈ P}"
+      },
+      "domains": {},
+      "member_of": [
+        "hli"
+      ]
+    },
+    {
+      "id": "fintype_card_le_finrank",
+      "lean": "LinearIndependent.fintype_card_le_finrank",
+      "kind": "mathlib",
+      "role": "aux",
+      "chain": "goal",
+      "function": "cite",
+      "deps": [],
+      "texts": {
+        "kid": "независимых формул не может быть больше, чем «направлений» в пространстве",
+        "plain": "линейно независимых векторов не больше, чем размерность пространства",
+        "formal": "|ι| ≤ finrank V для линейно независимого семейства ι → V"
+      },
+      "domains": {
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "goal"
+      ]
+    },
+    {
+      "id": "elementary_card_bound",
+      "lean": "OAI.ErdosDistinctDistances.elementary_card_bound",
+      "kind": "theorem",
+      "role": "main",
+      "chain": "goal",
+      "function": "conclude",
+      "deps": [
+        {
+          "id": "hmem",
+          "kind": "premise"
+        },
+        {
+          "id": "hli",
+          "kind": "premise"
+        },
+        {
+          "id": "fintype_card_le_finrank",
+          "kind": "cites"
+        },
+        {
+          "id": "finrank_restrictDegree",
+          "kind": "cites"
+        },
+        {
+          "id": "d",
+          "kind": "context"
+        },
+        {
+          "id": "P",
+          "kind": "context"
+        }
+      ],
+      "texts": {
+        "kid": "точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много",
+        "plain": "|P| ≤ (2·D(P) + 1)^d",
+        "formal": "|P| ≤ (2·D(P) + 1)^d"
+      },
+      "domains": {
+        "многочлены": 1,
+        "линейная алгебра": 1
+      },
+      "member_of": [
+        "goal"
+      ]
+    }
+  ]
+}

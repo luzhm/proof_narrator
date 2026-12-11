@@ -1,0 +1,353 @@
+{
+  "audience": "school",
+  "check": {
+    "ok": true,
+    "problems": [],
+    "stats": {
+      "узлов в графе": 19,
+      "изложено явно": 13,
+      "свёрнуто": 6,
+      "предложений": 23
+    }
+  },
+  "polish": "не запрашивалось",
+  "chunk_order": [
+    {
+      "chunk": "setup",
+      "familiarity": 0,
+      "known_domains": {}
+    },
+    {
+      "chunk": "degree",
+      "familiarity": 0,
+      "known_domains": {}
+    },
+    {
+      "chunk": "values",
+      "familiarity": 0,
+      "known_domains": {}
+    },
+    {
+      "chunk": "dimension",
+      "familiarity": 0,
+      "known_domains": {}
+    },
+    {
+      "chunk": "goal",
+      "familiarity": 0,
+      "known_domains": {}
+    }
+  ],
+  "reader": [
+    {
+      "chunk": "setup",
+      "title": "Постановка и конструкция",
+      "familiarity": 0,
+      "known_domains_before": {},
+      "profile": {},
+      "introduced": [
+        "P",
+        "distances",
+        "sqDist",
+        "sepFactor",
+        "physSep"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "degree",
+      "title": "Первая линия: оценка степени разделителей",
+      "familiarity": 0,
+      "known_domains_before": {},
+      "profile": {},
+      "introduced": [
+        "deg_sep"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "values",
+      "title": "Вторая линия: значения разделителей в точках",
+      "familiarity": 0,
+      "known_domains_before": {},
+      "profile": {},
+      "introduced": [
+        "lin_ind"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "dimension",
+      "title": "Третья линия: размерность пространства",
+      "familiarity": 0,
+      "known_domains_before": {},
+      "profile": {},
+      "introduced": [
+        "V",
+        "mem_V",
+        "finrank"
+      ],
+      "relies_on_earlier": []
+    },
+    {
+      "chunk": "goal",
+      "title": "Сборка",
+      "familiarity": 0,
+      "known_domains_before": {},
+      "profile": {},
+      "introduced": [
+        "goal"
+      ],
+      "relies_on_earlier": [
+        "lin_ind",
+        "finrank"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Наша цель — показать, что точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много.",
+      "function": "announce",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "announce",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Сначала разберёмся, с чем работаем.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Пусть у нас есть несколько точек P в пространстве.",
+      "function": "object",
+      "nodes": [
+        "P"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Обозначим так: D(P) — сколько разных длин отрезков встречается между точками.",
+      "function": "define",
+      "nodes": [
+        "distances"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Теперь придумаем формулу: для точки p есть формула, которая считает квадрат расстояния до p.",
+      "function": "construct",
+      "nodes": [
+        "sqDist"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Построим вспомогательную формулу: из неё делаем формулу, которая равна 1 в точке p и 0 на расстоянии r от неё.",
+      "function": "construct",
+      "nodes": [
+        "sepFactor"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Теперь придумаем формулу: перемножим такие формулы для всех длин — получится «разделитель» F_p для точки p.",
+      "function": "construct",
+      "nodes": [
+        "physSep"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "setup",
+      "refs": []
+    },
+    {
+      "text": "Первая линия: насколько сложны наши формулы.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "degree",
+      "refs": []
+    },
+    {
+      "text": "Значит, сложность разделителя зависит только от числа разных длин, а не от числа точек (факт 1).",
+      "function": "bound",
+      "nodes": [
+        "deg_sep"
+      ],
+      "collapsed": [
+        "deg_sq",
+        "deg_factor"
+      ],
+      "kind": "content",
+      "chain": "degree",
+      "refs": []
+    },
+    {
+      "text": "Несколько технических проверок мы пропускаем.",
+      "function": "omitted",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "omitted",
+      "chain": "degree",
+      "refs": []
+    },
+    {
+      "text": "Вторая линия: какие значения принимают формулы.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "values",
+      "refs": []
+    },
+    {
+      "text": "Важное свойство: ни один разделитель нельзя собрать из других (факт 2).",
+      "function": "property",
+      "nodes": [
+        "lin_ind"
+      ],
+      "collapsed": [
+        "distance_pos",
+        "mem_distances",
+        "eval_self",
+        "eval_ne"
+      ],
+      "kind": "content",
+      "chain": "values",
+      "refs": []
+    },
+    {
+      "text": "Несколько технических проверок мы пропускаем.",
+      "function": "omitted",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "omitted",
+      "chain": "values",
+      "refs": []
+    },
+    {
+      "text": "Третья линия: сколько места для формул.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Напомним: D(P) — сколько разных длин отрезков встречается между точками.",
+      "function": "recall",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "recall",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Договоримся: «пространство» V — это все формулы, где каждая буква стоит в степени не выше 2·D(P).",
+      "function": "define",
+      "nodes": [
+        "V"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Тут помогает известный факт: если формула не сложная в целом, то и по каждой букве она не сложная.",
+      "function": "cite",
+      "nodes": [
+        "td_le_rd"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Выходит, что все наши разделители помещаются в это пространство.",
+      "function": "step",
+      "nodes": [
+        "mem_V"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Посчитаем: в этом пространстве ровно (2·D(P) + 1)^d «независимых направлений» (факт 3).",
+      "function": "count",
+      "nodes": [
+        "finrank"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "dimension",
+      "refs": []
+    },
+    {
+      "text": "Собираем всё вместе.",
+      "function": "chain_intro",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "intro",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Тут помогает известный факт: независимых формул не может быть больше, чем «направлений» в пространстве.",
+      "function": "cite",
+      "nodes": [
+        "card_le_finrank"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Напомним: все наши разделители помещаются в это пространство.",
+      "function": "recall",
+      "nodes": [],
+      "collapsed": [],
+      "kind": "recall",
+      "chain": "goal",
+      "refs": []
+    },
+    {
+      "text": "Всё сходится: точек не больше, чем (2·D(P) + 1)^d: если разных длин мало, то и точек не может быть очень много (главный факт 4, следует из фактов 2 и 3).",
+      "function": "conclude",
+      "nodes": [
+        "goal"
+      ],
+      "collapsed": [],
+      "kind": "content",
+      "chain": "goal",
+      "refs": [
+        "lin_ind",
+        "finrank"
+      ]
+    }
+  ]
+}
